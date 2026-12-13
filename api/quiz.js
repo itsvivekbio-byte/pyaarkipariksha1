@@ -10,6 +10,6 @@ module.exports = async (req, res) => {
     return U.send(res, 200, U.publicQuiz(q));
   } catch (e) {
     console.error(e);
-    return U.fail(res, 500, "Server error");
+    return U.fail(res, 500, "Server error: " + (e.message || "unknown"));
   }
 };
