@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>📝 Tumhare liye ek Pyaar Ki Pariksha set hui hai!</title>
+<meta name="description" content="Kisi ne tumhare liye ek paper set kiya hai. Dekhte hain tum unhe kitna jaante ho... Pass hoge ya Fail? 👀">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="📝 Tumhare liye ek Pyaar Ki Pariksha set hui hai!">
+<meta property="og:description" content="Dekhte hain tum kitna jaante ho... Pass hoge ya Fail? 👀">
+<meta property="og:image" content="https://pyaarkipariksha.in/og-quiz.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff3c8e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/pkp.css">
+<style>
+.qtop{display:flex;justify-content:space-between;align-items:center;height:70px}
+.qtop .logo{font-size:1.15rem}.qtop .logo .lm{width:38px;height:38px}
+.qwrap{max-width:1120px;margin:0 auto;padding:10px 22px 60px}
+.screen{display:grid;grid-template-columns:340px 1fr;gap:44px;align-items:center;min-height:calc(100vh - 110px)}
+.side{position:relative;text-align:center}
+.side .mz{width:min(300px,80%);margin:0 auto}
+@media(max-width:860px){.screen{grid-template-columns:1fr;gap:10px;min-height:auto;padding-top:6px}.side .mz{width:150px}.side.hide-m{display:none}}
+.typed{font:700 clamp(1.6rem,3.6vw,2.2rem)/1.15 var(--hand);min-height:2.4em;margin-bottom:14px}
+/* admit card */
+.admit{position:relative;display:grid;grid-template-columns:1fr 120px;border:var(--b);border-radius:26px;box-shadow:var(--sh-lg);background:#fff;overflow:hidden;animation:popIn .6s var(--ease) both}
+.admit .l{padding:28px}
+.admit .r{border-left:2px dashed rgba(17,17,17,.15);background:var(--g-pink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;font:800 .8rem var(--body);letter-spacing:.14em;writing-mode:vertical-rl;text-orientation:mixed}
+.admit .r .bc{width:54px;height:150px;background:repeating-linear-gradient(0deg,#fff 0 3px,transparent 3px 6px,#fff 6px 7px,transparent 7px 11px);writing-mode:horizontal-tb}
+.admit small{font-weight:800;letter-spacing:.14em;color:var(--pink);font-size:.72rem}
+.admit h1{font-size:clamp(2rem,4.4vw,2.8rem);margin:4px 0 14px}
+.admit table{width:100%;border-collapse:collapse;margin-bottom:18px}
+.admit td{padding:9px 0;border-bottom:2px dashed #ececec;font-size:1rem}
+.admit td:first-child{color:var(--ink-3);width:44%;font-weight:600}
+.admit td:last-child{font:800 1.15rem var(--head)}
+.rules{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px}
+.rules li{display:flex;gap:10px;align-items:center;font-weight:600}
+.rules li span{flex:none;width:30px;height:30px;border:0 solid transparent;border-radius:9px;display:grid;place-items:center;background:var(--green-soft)}
+.admit .seal{position:absolute;right:140px;top:22px;color:var(--green-ink);font-size:1rem}
+@media(max-width:560px){.admit{grid-template-columns:1fr}.admit .r{writing-mode:horizontal-tb;border-left:0;border-top:2px dashed rgba(17,17,17,.15);flex-direction:row;padding:12px}.admit .r .bc{width:150px;height:40px;background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 6px,#fff 6px 7px,transparent 7px 11px)}.admit .seal{right:16px;top:16px}.admit .l{padding:22px}}
+/* question */
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.prog{display:flex;gap:6px;flex-wrap:wrap}
+.prog i{width:30px;height:30px;border:0 solid transparent;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:.85rem;font-weight:800;background:#fff;transition:all .35s var(--ease)}
+.prog i.cur{background:var(--g-ink);color:#fff;transform:translateY(-4px)}
+.prog i.ok{background:var(--g-green)}
+.prog i.no{background:var(--g-pink);color:#fff}
+.marks{font:800 1.25rem var(--head);border:var(--b);border-radius:14px;padding:6px 14px;background:var(--green-soft);box-shadow:var(--sh-sm)}
+.marks b{display:inline-block}
+.marks b.bump{animation:jelly .5s}
+.qbox{background:#fff;border:var(--b);border-radius:30px;box-shadow:var(--sh-lg);padding:34px;animation:qIn .55s var(--ease) both}
+@keyframes qIn{from{opacity:0;transform:translateY(30px) rotate(1.5deg)}to{opacity:1;transform:none}}
+.qbox .qn{font:700 1.5rem var(--hand);color:var(--pink)}
+.qbox h2{font-size:clamp(1.7rem,3.8vw,2.6rem);margin:4px 0 26px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.opts{grid-template-columns:1fr}.qbox{padding:22px}}
+.opt{display:flex;align-items:center;gap:14px;padding:16px 18px;border:var(--b);border-radius:18px;background:#fff;font:600 1.08rem var(--body);text-align:left;cursor:pointer;box-shadow:var(--sh-sm);transition:transform .2s var(--ease),box-shadow .2s,background .25s;animation:popIn .45s var(--ease) both}
+.opt:hover{transform:translate(-2px,-3px);box-shadow:var(--sh);background:var(--pink-soft)}
+.opt b{flex:none;width:36px;height:36px;border:0 solid transparent;border-radius:11px;display:grid;place-items:center;background:#fff;transition:transform .3s var(--ease)}
+.opt:hover b{transform:rotate(-10deg)}
+.opt.wait{background:#f3f3f3}
+.opt.ok{background:var(--g-green)!important;transform:scale(1.03)}
+.opt.no{background:var(--g-pink)!important;color:#fff;animation:shake .45s}
+.opt.no b{color:var(--ink)}
+.opt[disabled]{pointer-events:none}
+.verd{display:flex;align-items:center;gap:12px;min-height:58px;margin-top:18px;font:700 1.7rem/1.1 var(--hand)}
+.verd svg path{stroke-dasharray:80;stroke-dashoffset:80;animation:draw .5s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.nextb{margin-top:8px}
+/* checking */
+.chk{text-align:center;padding:60px 0}
+.chk .mz{width:200px;margin:0 auto}
+.chk h2{font-size:2rem;margin:14px 0 18px}
+.chk .rail{max-width:360px;height:16px;margin:0 auto;border:var(--b);border-radius:99px;overflow:hidden}
+.chk .rail i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--pink) 0 10px,var(--pink-2) 10px 20px);animation:fillr 2.6s ease forwards}
+@keyframes fillr{to{width:100%}}
+/* marksheet */
+.res{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:start;padding-top:20px}
+@media(max-width:860px){.res{grid-template-columns:1fr;gap:6px}}
+.ms{position:relative;background:#fff;border:var(--b);border-radius:28px;box-shadow:var(--sh-lg);padding:12px;animation:popIn .6s var(--ease) both}
+.ms .in{border:0 solid transparent;border-radius:20px;padding:26px;outline:2px dashed var(--pink);outline-offset:-10px}
+.ms .hd{text-align:center;margin-bottom:16px}
+.ms .hd small{font-weight:800;letter-spacing:.16em;font-size:.72rem;color:var(--ink-3)}
+.ms .hd h2{font-size:clamp(2rem,4.6vw,2.8rem);color:var(--pink)}
+.ms .who{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-block:0 solid transparent;margin-bottom:12px;font-weight:600}
+.ms .who b{font:800 1.15rem var(--head)}
+.ms .rw{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1.5px dashed #e6e6e6;font-size:.95rem}
+.ms .rw span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ms .rw b{flex:none;min-width:34px;text-align:center;border-radius:8px;padding:0 6px}
+.ms .rw b.y{background:var(--g-green)}.ms .rw b.n{background:var(--g-pink);color:#fff}
+.ms .tot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px}
+.ms .big{font:800 3.6rem/1 var(--head)}
+.ms .grade{width:90px;height:90px;flex:none;border:var(--b);border-radius:50%;display:grid;place-items:center;font:800 2.2rem var(--head);box-shadow:var(--sh-sm)}
+.ms .title{font-size:1.8rem;margin:16px 0 4px}
+.ms .foot2{display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px;gap:10px}
+.ms .sign{font:700 1.5rem var(--hand)}
+.ms .sign small{display:block;font:500 .78rem var(--body);color:var(--ink-3)}
+.saza{margin-top:22px;border:var(--b);border-radius:22px;background:#fff7d6;box-shadow:var(--sh);padding:18px 22px;animation:popIn .5s var(--ease) both}
+.saza b{font:800 1.1rem var(--head)}
+.saza div{font:700 1.6rem var(--hand)}
+.envb{margin-top:22px;display:flex;align-items:center;gap:18px;width:100%;border:var(--b);border-radius:22px;background:var(--pink-soft);box-shadow:var(--sh);padding:18px 22px;cursor:pointer;text-align:left;font:600 1.05rem var(--body);transition:transform .25s var(--ease)}
+.envb:hover{transform:translate(-2px,-3px) rotate(-.5deg)}
+.envb .e{font-size:3rem;animation:wiggle 1.2s ease-in-out infinite}
+.letter{margin-top:22px;border:var(--b);border-radius:22px;box-shadow:var(--sh);background:#fff;overflow:hidden;animation:popIn .5s var(--ease) both}
+.acts{display:grid;gap:14px;margin-top:26px}
+</style>
+</head>
+<body>
+<header class="container qtop"><a class="logo" href="/"><span class="lm" id="lm"></span><span>Pyaar Ki Pariksha<small>BOARD OF PYAAR</small></span></a><span class="pill gr small" id="who"></span></header>
+<main class="qwrap" id="app"><div class="chk"><div style="font-size:3rem" class="beat">📝</div><h2>Paper khul raha hai...</h2></div></main>
+
+<script src="/assets/pkp.js"></script>
+<script>
+{
+  const { $, $$, esc, api, sound, confetti, vibrate, toast, pick, wait, store } = PKP;
+  $("#lm").innerHTML = PKP.mascotSVG();
+  const app = $("#app"), params = new URLSearchParams(location.search), L = "ABCD";
+
+  const DEMO = {
+    from: "Rahul", to: "Priya", premium: true,
+    letter: "Priya,\n\nPaper dekh ke darr gayi na? 😂\nChahe kitne bhi marks aaye,\nmere liye tum hamesha topper ho.\n\nHappy Valentine's Day 💗\n- Tumhara Rahul",
+    saza: "Mujhe ek plate momos khilani padegi 🥟", sazaBelow: 70,
+    questions: [
+      { q: "Hum pehli baar kahan mile the?", o: ["College canteen", "Kisi dost ki party", "Instagram pe", "Metro mein"], c: 1 },
+      { q: "Mera favourite khaana kya hai?", o: ["Biryani 🍛", "Pizza 🍕", "Pani Puri 🤤", "Momos 🥟"], c: 0 },
+      { q: "Main sabse zyada kis cheez se darta hoon?", o: ["Cockroach 🪳", "Andhera 🌑", "Injection 💉", "Mummy 😅"], c: 0 },
+      { q: "Mera sabse zyada use hone wala emoji?", o: ["😂", "🥺", "😒", "❤️"], c: 3 },
+      { q: "'Bas 5 minute' mein main kitni der mein ready hota hoon?", o: ["Sach mein 5 min", "15 min", "30 min", "1 ghanta 💀"], c: 2 }
+    ]
+  };
+  function LocalEngine(d) {
+    const ans = [];
+    return {
+      info: { from: d.from, to: d.to, premium: !!d.premium, questions: d.questions.map((x) => ({ q: x.q, o: x.o })) },
+      async start() {},
+      async answer(i, k) {
+        const c = d.questions[i].c, ok = k === c; ans.push(ok);
+        const done = ans.length === d.questions.length, out = { correct: ok, correctIndex: c, done };
+        if (done) { const s = ans.filter(Boolean).length, pct = Math.round(s * 100 / ans.length); out.result = { score: s, total: ans.length, answers: ans.slice(), letter: d.letter || "", saza: d.premium && d.saza && pct < (d.sazaBelow || 60) ? d.saza : null }; }
+        return out;
+      }
+    };
+  }
+  function RemoteEngine(id, info) {
+    let aid = null;
+    return { info, async start() { aid = (await api("start", { id })).attemptId; }, async answer(i, k) { return api("answer", { id, attemptId: aid, index: i, choice: k }); } };
+  }
+
+  let E, local = false, qid = "";
+  async function boot() {
+    try {
+      if (params.get("demo")) { E = LocalEngine(DEMO); local = true; }
+      else if (params.get("preview")) { const d = store.get("pkp_preview", null); if (!d) throw new Error("Preview nahi mila. Builder se dobara 'Preview' dabao."); E = LocalEngine(d); local = true; }
+      else {
+        qid = (location.pathname.split("/q/")[1] || params.get("id") || "").replace(/[^a-zA-Z0-9]/g, "");
+        if (!qid) throw new Error("Link galat hai 🤔");
+        E = RemoteEngine(qid, await api("quiz?id=" + encodeURIComponent(qid)));
+      }
+      $("#who").textContent = "✍️ " + E.info.to;
+      intro();
+    } catch (e) {
+      app.innerHTML = `<div class="chk"><div class="mz" id="em"></div><h2>${esc(e.message)}</h2><a class="btn" href="/">Pyaar Ki Pariksha dekho</a></div>`;
+      PKP.mascot($("#em")).set("sad");
+    }
+  }
+  const sideM = (host, o) => PKP.mascot(host, Object.assign({ bubble: { left: "50%", bottom: "96%" } }, o || {}));
+
+  /* ================= INTRO ================= */
+  function intro() {
+    const I = E.info, n = I.questions.length, roll = "PKP-" + String(100000 + ((Math.random() * 899999) | 0));
+    app.innerHTML = `<div class="screen">
+      <div class="side"><div class="mz" id="m"></div></div>
+      <div>
+        <div class="typed" id="ty"></div>
+        <div class="admit">
+          <div class="l">
+            <small>BOARD OF PYAAR · ADMIT CARD</small>
+            <h1>Pyaar Ki Pariksha</h1>
+            <table>
+              <tr><td>Pariksharthi</td><td>${esc(I.to)}</td></tr>
+              <tr><td>Paper set kiya</td><td>${esc(I.from)}</td></tr>
+              <tr><td>Roll No.</td><td>${roll}</td></tr>
+              <tr><td>Kul prashn / Poorn ank</td><td>${n} / ${n * 10}</td></tr>
+            </table>
+            <ul class="rules">
+              <li><span>🚫</span>Copy karna sakht mana hai</li>
+              <li><span>🤫</span>${esc(I.from)} se poochna = seedha FAIL</li>
+              <li><span>💯</span>Har sahi jawab = 10 ank</li>
+              ${I.premium ? `<li><span>😈</span>Kam marks aaye toh saza milegi</li>` : ``}
+            </ul>
+            <button class="btn big block" id="go" data-cursor="✍️"><span class="shine"></span>Pariksha shuru karo ✍️</button>
+          </div>
+          <div class="r"><span>ADMIT ONE 💗</span><div class="bc"></div></div>
+          <span class="stamp seal go" style="animation-delay:.8s">Verified</span>
+        </div>
+      </div></div>`;
+    const m = sideM($("#m"), { wave: true });
+    setTimeout(() => m.say("All the best! 🍀", "gr", 3000), 900);
+    type($("#ty"), `${I.from} ne tumhare liye ek paper set kiya hai... 👀`);
+    PKP.bindFx(app);
+    $("#go").onclick = async (ev) => {
+      const b = ev.currentTarget; b.disabled = true; sound("pop");
+      try { await E.start(); } catch (e) { toast(e.message); b.disabled = false; return; }
+      ask(0);
+    };
+  }
+  function type(el, t) { const c = Array.from(t); let i = 0; (function s() { el.textContent = c.slice(0, i).join(""); if (i++ < c.length) setTimeout(s, 34); })(); }
+
+  /* ================= QUESTION ================= */
+  let marks = 0, res = [], qm;
+  function ask(i) {
+    const I = E.info, n = I.questions.length, Q = I.questions[i];
+    app.innerHTML = `<div class="screen">
+      <div class="side hide-m"><div class="mz" id="m"></div></div>
+      <div>
+        <div class="qhead">
+          <div class="prog">${I.questions.map((_, k) => `<i class="${k < i ? (res[k] ? "ok" : "no") : k === i ? "cur" : ""}">${k < i ? (res[k] ? "✓" : "✗") : k + 1}</i>`).join("")}</div>
+          <div class="marks">Ank: <b id="mk">${marks}</b>/${n * 10}</div>
+        </div>
+        <div class="qbox">
+          <div class="qn">Prashn ${i + 1}</div>
+          <h2>${esc(Q.q)}</h2>
+          <div class="opts">${Q.o.map((o, k) => `<button class="opt" style="animation-delay:${0.08 * k + 0.15}s" data-k="${k}"><b>${L[k]}</b><span>${esc(o)}</span></button>`).join("")}</div>
+          <div class="verd" id="vd"></div>
+          <button class="btn ink block nextb hidden" id="nx">${i + 1 < n ? "Agla prashn →" : "Copy jama karo 📄"}</button>
+        </div>
+      </div></div>`;
+    qm = sideM($("#m"));
+    if (i === 0) qm.say("Dhyaan se padhna 🤓", "", 2200);
+    const bs = $$(".opt");
+    bs.forEach((b) => b.onclick = async () => {
+      bs.forEach((x) => (x.disabled = true)); b.classList.add("wait");
+      const k = +b.dataset.k; let r;
+      try { r = await E.answer(i, k); } catch (e) { toast(e.message); bs.forEach((x) => (x.disabled = false)); b.classList.remove("wait"); return; }
+      b.classList.remove("wait"); res.push(r.correct);
+      const vd = $("#vd"), rc = b.getBoundingClientRect();
+      if (r.correct) {
+        b.classList.add("ok"); marks += 10; const mk = $("#mk"); mk.textContent = marks; mk.classList.remove("bump"); void mk.offsetWidth; mk.classList.add("bump");
+        sound("good"); vibrate(30); confetti({ x: rc.left + rc.width / 2, y: rc.top, count: 60 }); qm.set("happy", 1500);
+        vd.innerHTML = `<svg width="46" height="46" viewBox="0 0 46 46"><path d="M8 24 L19 35 L39 11" fill="none" stroke="#2c7a07" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="color:var(--green-ink)">${pick(PKP.ROAST_GOOD)}</span>`;
+      } else {
+        b.classList.add("no"); bs[r.correctIndex] && bs[r.correctIndex].classList.add("ok");
+        sound("bad"); vibrate([60, 40, 60]); qm.set(Math.random() < 0.5 ? "sad" : "angry", 1500);
+        PKP.sparks(rc.left + rc.width / 2, rc.top + 10, ["💔", "😤", "❌"], 6);
+        vd.innerHTML = `<svg width="46" height="46" viewBox="0 0 46 46"><path d="M10 10 L36 36 M36 10 L10 36" fill="none" stroke="#ff3c8e" stroke-width="7" stroke-linecap="round"/></svg><span style="color:var(--pink)">${pick(PKP.ROAST_BAD)}</span>`;
+      }
+      const nx = $("#nx"); nx.classList.remove("hidden"); nx.style.animation = "popIn .4s var(--ease)";
+      nx.onclick = () => { sound("pop"); r.done ? checking(r.result) : ask(i + 1); };
+    });
+  }
+
+  /* ================= CHECKING ================= */
+  function checking(r) {
+    app.innerHTML = `<div class="chk"><div class="mz" id="m"></div><h2 id="ck">Copy check ho rahi hai... 📝</h2><div class="rail"><i></i></div><p class="muted" style="margin-top:14px">Professor Dil laal pen nikaal rahe hain 👀</p></div>`;
+    const m = sideM($("#m")); m.set("wow");
+    const t = ["Copy check ho rahi hai... 📝", "Number jod rahe hain... ➕", "Result ban raha hai... 📜"]; let j = 0;
+    const iv = setInterval(() => { const c = $("#ck"); if (c) c.textContent = t[++j % 3]; }, 900);
+    setTimeout(() => { clearInterval(iv); result(r); }, 2800);
+  }
+
+  /* ================= RESULT ================= */
+  function result(r) {
+    const I = E.info, n = r.total, pct = Math.round(r.score * 100 / n), G = PKP.grade(pct);
+    app.innerHTML = `<div class="res">
+      <div class="side"><div class="mz" id="m" style="position:sticky;top:20px"></div></div>
+      <div>
+        <div class="ms"><div class="in">
+          <div class="hd"><small>BOARD OF PYAAR · RESULT</small><h2>Dil Ki Marksheet</h2></div>
+          <div class="who"><span>Pariksharthi: <b>${esc(I.to)}</b></span><span>Paper: <b>${esc(I.from)}</b></span></div>
+          ${I.questions.map((q, k) => `<div class="rw"><span>${k + 1}. ${esc(q.q)}</span><b class="${r.answers[k] ? "y" : "n"}">${r.answers[k] ? 10 : 0}</b></div>`).join("")}
+          <div class="tot">
+            <div><div class="muted small" style="font-weight:700">Kul ank</div><div class="big" style="color:${pct >= 60 ? "var(--green-ink)" : "var(--pink)"}">${r.score * 10}<span style="font-size:1.4rem">/${n * 10}</span></div></div>
+            <div class="grade" style="background:${G.bg};color:${G.g === "F" ? "#fff" : "var(--ink)"}">${G.g}</div>
+          </div>
+          <h3 class="title">${G.title}</h3><div class="muted">${G.line}</div>
+          <div class="foot2"><div class="sign">Professor Dil<small>Principal, Board of Pyaar</small></div><span class="stamp go" style="color:${G.c};animation-delay:.7s">${G.stamp}</span></div>
+        </div></div>
+        ${r.saza ? `<div class="saza" style="animation-delay:1s"><b>😈 SAZA SUNAI GAYI HAI:</b><div>${esc(r.saza)}</div></div>` : ``}
+        ${r.letter ? `<button class="envb" id="envb"><span class="e">💌</span><span><b>${esc(I.from)} ne tumhare liye ek secret letter chhoda hai</b><br><span class="muted small">Kholne ke liye tap karo</span></span></button><div class="letter hidden" id="lt"><div class="lined" id="ltx"></div></div>` : ``}
+        <div class="acts">
+          <button class="btn ink big" id="dl"><span class="em">📸</span> Marksheet Story pe daalo</button>
+          ${local && params.get("preview") ? `<a class="btn white" href="/create">← Builder pe wapas jao</a>` : `
+          <a class="btn big" id="bd" href="#" data-cursor="😤"><span class="shine"></span>😤 Badla lo! ${esc(I.from)} ka paper set karo</a>
+          <a class="btn white" href="/create">Apne dost / crush ka paper banao 📝</a>`}
+        </div>
+      </div></div>`;
+    const m = sideM($("#m"), { wave: pct >= 60 }); m.set(G.mood); setTimeout(() => m.say(pct >= 60 ? "Shabaash! 🏆" : "Tuition lagwao 📚", pct >= 60 ? "gr" : "pk", 0), 900);
+    setTimeout(() => { if (pct >= 40) { confetti({ count: 200 }); setTimeout(() => confetti({ hearts: true, count: 70 }), 500); sound("win"); } else sound("bad"); }, 650);
+    const eb = $("#envb");
+    if (eb) eb.onclick = () => { eb.remove(); const lt = $("#lt"); lt.classList.remove("hidden"); type($("#ltx"), r.letter); confetti({ hearts: true, count: 60 }); m.set("love"); setTimeout(() => lt.scrollIntoView({ behavior: "smooth", block: "center" }), 150); };
+    const bd = $("#bd");
+    if (bd) { bd.href = "/create?" + new URLSearchParams({ badla: qid || "", from: I.to, to: I.from }); if (!qid) bd.href = "/create"; }
+    $("#dl").onclick = () => story(I, r, pct, G);
+    PKP.bindFx(app);
+  }
+
+  /* ================= STORY IMAGE ================= */
+  async function story(I, r, pct, G) {
+    try { await document.fonts.ready; } catch (e) {}
+    const c = document.createElement("canvas"); c.width = 1080; c.height = 1920; const x = c.getContext("2d");
+    const rr = (X, Y, w, h, rad) => { x.beginPath(); x.moveTo(X + rad, Y); x.arcTo(X + w, Y, X + w, Y + h, rad); x.arcTo(X + w, Y + h, X, Y + h, rad); x.arcTo(X, Y + h, X, Y, rad); x.arcTo(X, Y, X + w, Y, rad); x.closePath(); };
+    const trim = (s, n) => (s = String(s), s.length > n ? s.slice(0, n - 1) + "…" : s);
+    x.fillStyle = "#fff"; x.fillRect(0, 0, 1080, 1920);
+    x.fillStyle = "#ff3c8e"; x.beginPath(); x.arc(980, 140, 260, 0, 7); x.fill();
+    x.fillStyle = "#7ee04a"; x.beginPath(); x.arc(80, 1760, 220, 0, 7); x.fill();
+    x.fillStyle = "#111"; rr(110, 270, 880, 1300, 50); x.fill();
+    x.fillStyle = "#fff"; rr(90, 250, 880, 1300, 50); x.fill(); x.lineWidth = 8; x.strokeStyle = "#111"; x.stroke();
+    x.textAlign = "center";
+    x.fillStyle = "#8a8a8a"; x.font = "800 34px Outfit, sans-serif"; x.fillText("BOARD OF PYAAR · RESULT", 530, 360);
+    x.fillStyle = "#ff3c8e"; x.font = "800 104px 'Baloo 2', sans-serif"; x.fillText("Dil Ki Marksheet", 530, 480);
+    x.fillStyle = "#111"; x.fillRect(170, 530, 720, 5);
+    x.font = "600 40px Outfit, sans-serif"; x.fillStyle = "#444"; x.fillText("Pariksharthi", 530, 620);
+    x.font = "800 86px 'Baloo 2', sans-serif"; x.fillStyle = "#111"; x.fillText(trim(I.to, 14), 530, 710);
+    x.font = "500 38px Outfit, sans-serif"; x.fillStyle = "#444"; x.fillText("Paper set kiya: " + trim(I.from, 16), 530, 780);
+    x.font = "800 280px 'Baloo 2', sans-serif"; x.fillStyle = pct >= 60 ? "#2c7a07" : "#ff3c8e"; x.fillText(r.score * 10, 530, 1080);
+    x.font = "700 56px Outfit, sans-serif"; x.fillStyle = "#111"; x.fillText("/ " + r.total * 10, 530, 1150);
+    x.font = "800 76px 'Baloo 2', sans-serif"; x.fillText(G.title.replace(/[^\p{L}\p{N}\s/+]/gu, "").trim(), 530, 1280);
+    x.save(); x.translate(760, 1440); x.rotate(-0.21); x.strokeStyle = G.c; x.fillStyle = G.c; x.lineWidth = 10; x.font = "800 62px 'Baloo 2', sans-serif";
+    const sw = x.measureText(G.stamp).width + 70; rr(-sw / 2, -62, sw, 112, 18); x.stroke(); x.fillText(G.stamp, 0, 20); x.restore();
+    x.textAlign = "left"; x.font = "700 56px Caveat, cursive"; x.fillStyle = "#111"; x.fillText("Professor Dil", 180, 1470);
+    x.textAlign = "center"; x.font = "800 46px 'Baloo 2', sans-serif"; x.fillStyle = "#111"; x.fillText("Tumhe kitna jaante hain? Pata karo 👀", 540, 1700);
+    x.font = "800 60px Outfit, sans-serif"; x.fillStyle = "#ff3c8e"; x.fillText("pyaarkipariksha.in", 540, 1790);
+    c.toBlob(async (blob) => {
+      const f = new File([blob], "dil-ki-marksheet.png", { type: "image/png" });
+      try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: "Dil Ki Marksheet" }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "dil-ki-marksheet.png"; a.click(); toast("Marksheet download ho gayi 📸");
+    }, "image/png");
+  }
+
+  boot();
+}
+</script>
+</body>
+</html>

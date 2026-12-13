@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper banao · Pyaar Ki Pariksha</title>
+<meta name="description" content="Sawaal chuno, sahi jawab likho aur apne partner ko Pyaar Ki Pariksha bhejo.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ff3c8e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/pkp.css">
+<style>
+body{background:var(--bg);padding-bottom:120px}
+.wrap{max-width:900px;margin:0 auto;padding:26px 20px}
+/* progress track with walking mascot */
+.track{position:relative;margin:10px 0 34px;padding-top:58px}
+.track .rail{height:12px;border:var(--b);border-radius:99px;background:#fff;overflow:hidden}
+.track .fill{height:100%;width:0;background:repeating-linear-gradient(45deg,var(--green) 0 12px,var(--green-2) 12px 24px);transition:width .7s var(--ease)}
+.track .walker{position:absolute;top:0;width:62px;margin-left:-31px;transition:left .7s var(--ease)}
+.track .labels{display:flex;justify-content:space-between;margin-top:10px;font-size:.82rem;font-weight:700;color:var(--ink-3)}
+.track .labels span.on{color:var(--ink)}
+.track .labels span.now{color:var(--pink)}
+h1.t{font-size:clamp(2rem,5vw,3rem);margin-bottom:6px}
+.sub{color:var(--ink-2);font-size:1.08rem;margin-bottom:26px}
+.panel{animation:panelIn .5s var(--ease)}
+@keyframes panelIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.panel.back{animation:panelBack .5s var(--ease)}
+@keyframes panelBack{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+.big-inp{font:700 1.4rem var(--body);padding:18px 20px}
+.rel{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+/* question picker */
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.cats{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 14px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats .chip{flex:none}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.qgrid{grid-template-columns:1fr}}
+.qc{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:16px;border:var(--b);border-radius:18px;background:#fff;font:600 1rem var(--body);cursor:pointer;box-shadow:var(--sh-sm);transition:transform .2s var(--ease),box-shadow .2s,background .2s}
+.qc:hover{transform:translate(-2px,-2px);box-shadow:var(--sh)}
+.qc .bx{flex:none;width:28px;height:28px;border:var(--b);border-radius:9px;display:grid;place-items:center;font-weight:900;background:#fff;transition:background .2s,transform .3s var(--ease)}
+.qc.on{background:var(--green-soft)}
+.qc.on .bx{background:var(--g-green);transform:rotate(-8deg) scale(1.1)}
+.qc .ct{display:block;font-size:.75rem;color:var(--ink-3);margin-top:4px;font-weight:600}
+.custom{display:flex;gap:10px;margin-bottom:16px}
+/* answer card */
+.acard{background:#fff;border:var(--b);border-radius:28px;box-shadow:var(--sh-lg);padding:30px}
+.acard .qn{font:700 1.5rem var(--hand);color:var(--pink)}
+.acard h2{font-size:clamp(1.6rem,3.6vw,2.3rem);margin:4px 0 22px}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.sugg .chip{padding:8px 14px;font-size:.95rem}
+.wrongs{margin-top:22px;padding:18px;border:2px dashed rgba(17,17,17,.15);border-radius:18px;background:#fafafa}
+.wrongs .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-weight:700}
+.wrongs .ws{display:flex;flex-wrap:wrap;gap:10px}
+.wrongs .w{padding:9px 16px;border:0 solid transparent;border-radius:99px;background:var(--pink-soft);font-weight:600;animation:popIn .4s var(--ease) both}
+.wrongs .man{display:grid;gap:10px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:20px 0 0}
+.dots button{width:34px;height:34px;border-radius:10px;border:0 solid transparent;background:#fff;font-weight:800;cursor:pointer;transition:transform .2s var(--ease)}
+.dots button.done{background:var(--g-green)}
+.dots button.cur{background:var(--g-ink);color:#fff;transform:scale(1.12)}
+/* letter */
+.tpls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.letter{border:var(--b);border-radius:22px;box-shadow:var(--sh);background:#fff;overflow:hidden}
+.letter textarea{display:block;width:100%;border:0;outline:none;resize:vertical;min-height:300px;color:var(--ink)}
+.addon{position:relative;border:var(--b);border-radius:22px;padding:22px;background:var(--green-soft);box-shadow:var(--sh);margin-top:28px}
+.addon .top{display:flex;gap:16px;align-items:center;justify-content:space-between}
+.addon .badge{position:absolute;top:-15px;left:20px;background:var(--g-pink);color:#fff;border:0 solid transparent;border-radius:99px;padding:3px 12px;font-size:.78rem;font-weight:800}
+.addon h3{font-size:1.35rem}
+.addon ul{margin:10px 0 0;padding-left:20px;color:var(--ink-2)}
+/* review */
+.sum{display:grid;gap:10px}
+.sum .row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:2px dashed #e5e5e5;font-size:1.05rem}
+.sum .row.tot{border:0;font:800 1.5rem var(--head)}
+/* sticky nav */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:var(--b);padding:14px 20px calc(14px + env(safe-area-inset-bottom))}
+.bar .in{max-width:900px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.bar .cnt{font:800 1.2rem var(--head);min-width:80px}
+.bar .grow{flex:1}
+/* success */
+.succ{text-align:center}
+.succ .sm{width:190px;margin:0 auto}
+.linkbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:var(--b);border-radius:16px;padding:8px 8px 8px 16px;background:var(--pink-soft);margin:16px 0;text-align:left}
+.linkbox code{flex:1 1 220px;font:700 .98rem var(--body);word-break:break-all}
+.badlabar{display:flex;gap:12px;align-items:center;background:var(--g-ink);color:#fff;border-radius:18px;padding:14px 18px;margin-bottom:20px;font-weight:600}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="track" id="track">
+    <div class="walker" id="walker"></div>
+    <div class="rail"><div class="fill" id="fill"></div></div>
+    <div class="labels" id="labels"><span>Naam</span><span>Sawaal</span><span>Jawab</span><span>Letter</span><span>Done</span></div>
+  </div>
+  <div id="view"></div>
+</main>
+<div class="bar" id="bar"><div class="in" id="barIn"></div></div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
+<script src="/assets/pkp.js"></script>
+<script src="/assets/questions.js"></script>
+<script>
+{
+  const { $, $$, esc, api, toast, store, pick, shuffle, sound, confetti, copy, whatsapp } = PKP;
+  PKP.nav({ noCta: true });
+  const QB = window.PKP_QUESTIONS, CATS = window.PKP_CATS;
+  const MAXQ = 10, MINQ = 5, BASE = 99, BADLA = 49, ADDON = 49;
+  const params = new URLSearchParams(location.search);
+  const badla = (params.get("badla") || "").replace(/[^a-zA-Z0-9]/g, "");
+  const view = $("#view"), barIn = $("#barIn");
+  const FUN_WRONG = ["Pata nahi 🤷", "Sab sahi hain 😂", "Inmein se koi nahi 🙃", "Ye sawaal hi galat hai 😤", "Kal bataunga/bataungi 😅", "Pehle khaana khilao 🍕"];
+  const RELS = [["babu", "💘 Babu / Jaan"], ["crush", "🙈 Crush"], ["dost", "🤝 Best friend"], ["family", "🥹 Family"]];
+  const SAZA = ["Mujhe momos khilane padenge 🥟", "Ek movie dikhani padegi 🎬", "10 cute selfies bhejni padengi 🤳", "Pura din meri baat maanni padegi 😌", "Ice cream treat dena padega 🍦"];
+  const LETTERS = {
+    "💗 Romantic": (t, f) => `${t},\n\nPaper kaisa laga? 😏\nMarks jo bhi aaye, mere dil mein tum hamesha topper rahoge.\nThank you meri life mein aane ke liye 💗\n\n- ${f}`,
+    "😂 Funny": (t, f) => `Dear ${t},\n\nAgar 100 mein 100 aaye toh party tumhari taraf se 🍕\nAur agar fail hue toh... tuition fees bhi tumhari taraf se 😂\n\nPyaar se,\n${f}`,
+    "🥺 Sorry": (t, f) => `${t},\n\nMujhe pata hai main kabhi kabhi pagal ho jaata/jaati hoon 🙈\nPar tum mere liye sabse zaroori ho.\nSorry... ab maan jao na? 🥺\n\n- ${f}`,
+    "🤝 Dosti": (t, f) => `Oye ${t}!\n\nKitne bhi number aaye, best friend ki post tumhari hi rahegi 😎\nThank you hamesha saath dene ke liye 🤝\n\n- Tera/Teri ${f}`
+  };
+
+  let S = badla ? null : store.get("pkp_draft2", null);
+  if (!S) S = { step: 1, from: params.get("from") || (PKP.user() ? PKP.user().name.split(" ")[0] : ""), to: params.get("to") || "", rel: "babu", cat: "all", sel: [], items: {}, cur: 0, letter: "", tpl: "💗 Romantic", premium: false, saza: SAZA[0], sazaBelow: 60, adult: false, spicyOk: false };
+  const save = () => { if (!badla) store.set("pkp_draft2", S); };
+
+  /* ---------- progress + walking mascot ---------- */
+  const walker = PKP.mascot($("#walker"), { bubble: { left: "70%", bottom: "85%" } });
+  function track(n) {
+    const pct = ((n - 1) / 4) * 100;
+    $("#fill").style.width = pct + "%";
+    $("#walker").style.left = `calc(${pct}% )`;
+    $$("#labels span").forEach((s, i) => { s.classList.toggle("on", i < n - 1); s.classList.toggle("now", i === n - 1); });
+  }
+  let lastStep = 0;
+  function go(n) { S.step = n; save(); render(); scrollTo({ top: 0, behavior: "smooth" });
+    if (n === 2) PKP.trackOnce("builder_start", "ViewContent", { content_name: "builder", value: 99, currency: "INR" });
+    if (n === 5) PKP.trackOnce("builder_done", "AddToCart", { value: price(), currency: "INR" }); }
+  function render() {
+    track(S.step);
+    const backwards = S.step < lastStep; lastStep = S.step;
+    view.innerHTML = ""; const p = document.createElement("div"); p.className = "panel" + (backwards ? " back" : ""); view.appendChild(p);
+    [null, step1, step2, step3, step4, step5][S.step](p);
+    PKP.bindFx(p);
+  }
+  const bar = (html) => { barIn.innerHTML = html; $("#bar").classList.toggle("hidden", !html); };
+
+  /* ================= STEP 1: names ================= */
+  function step1(p) {
+    p.innerHTML = `
+      ${badla ? `<div class="badlabar"><span style="font-size:1.8rem">😤</span><span>Badla mode ON! Ab <b style="color:var(--green)">${esc(S.to || "unka")}</b> ki pariksha lo, sirf ₹${BADLA} mein.</span></div>` : ``}
+      <h1 class="t">Chalo shuru karein! ✍️</h1>
+      <p class="sub">Pehle bas do naam batao. Ye paper aur marksheet pe chhapenge.</p>
+      <div class="card">
+        <div class="grid2">
+          <div class="field"><label>Tumhara naam</label><input class="inp big-inp" id="from" maxlength="24" placeholder="Jaise: Rahul" value="${esc(S.from)}"></div>
+          <div class="field"><label>Unka naam (jisko bhejoge)</label><input class="inp big-inp" id="to" maxlength="24" placeholder="Jaise: Priya / Babu" value="${esc(S.to)}"></div>
+        </div>
+        <label style="font-weight:700">Woh tumhare kya lagte hain?</label>
+        <div class="rel">${RELS.map(([k, l]) => `<button class="chip ${S.rel === k ? "on" : ""}" data-r="${k}">${l}</button>`).join("")}</div>
+      </div>`;
+    $$("[data-r]", p).forEach((b) => b.onclick = () => { S.rel = b.dataset.r; $$("[data-r]", p).forEach((x) => x.classList.toggle("on", x === b)); save(); });
+    walker.say("Hi! Main Professor Dil 🎓", "", 2500);
+    bar(`<span class="grow"></span><button class="btn" id="n1">Aage chalo <span class="em">→</span></button>`);
+    $("#n1").onclick = () => {
+      S.from = $("#from").value.trim(); S.to = $("#to").value.trim();
+      if (!S.from || !S.to) { toast("Dono naam likhna zaroori hai 🙂"); walker.set("sad", 1200); return; }
+      if (!S.letter) S.letter = LETTERS[S.tpl](S.to, S.from);
+      go(2);
+    };
+  }
+
+  /* ================= STEP 2: pick questions ================= */
+  function step2(p) {
+    const list = S.cat === "all" ? QB : QB.filter((x) => x.cat === S.cat);
+    const customs = S.sel.filter((id) => id[0] === "x");
+    p.innerHTML = `
+      <h1 class="t">Sawaal chuno 📋</h1>
+      <p class="sub">${MINQ} se ${MAXQ} sawaal chuno. Jo ${esc(S.to)} ke liye thode mushkil ho, wahi maza denge 😏</p>
+      <div class="tools">
+        <button class="btn green sm" id="rand" data-cursor="🎲"><span class="em">🎲</span> Mere liye 10 chun do</button>
+        <button class="btn white sm" id="clr">Sab hatao</button>
+      </div>
+      <div class="custom"><input class="inp" id="cq" maxlength="150" placeholder="✏️ Apna khud ka sawaal likho (jaise: Mera lucky number kya hai?)"><button class="btn ink sm" id="addq">Jodo</button></div>
+      <div class="cats">
+        <button class="chip ${S.cat === "all" ? "on" : ""}" data-c="all">✨ Sab</button>
+        ${CATS.map((c) => `<button class="chip ${S.cat === c.id ? "on" : ""}" data-c="${c.id}">${c.emoji} ${c.label}</button>`).join("")}
+      </div>
+      <div class="qgrid">
+        ${customs.map((id) => qc(id, S.items[id].q, "✏️ Tumhara sawaal")).join("")}
+        ${list.map((x) => qc(x.id, x.q, (CATS.find((c) => c.id === x.cat) || {}).emoji + " " + (CATS.find((c) => c.id === x.cat) || {}).label)).join("")}
+      </div>`;
+    $$("[data-c]", p).forEach((b) => b.onclick = () => {
+      if (b.dataset.c === "spicy" && !S.spicyOk) {
+        spicyWarn(() => { S.spicyOk = true; S.cat = "spicy"; save(); render(); }); return;
+      }
+      S.cat = b.dataset.c; save(); render();
+    });
+    $$(".qc", p).forEach((b) => b.onclick = () => toggle(b.dataset.id, b));
+    $("#rand", p).onclick = () => {
+      const pool = shuffle(QB.filter((x) => x.cat !== "spicy" && !S.sel.includes(x.id)));
+      while (S.sel.length < MAXQ && pool.length) addQ(pool.shift().id);
+      save(); render(); walker.set("happy", 1200); walker.say("Ho gaya! 🎉", "gr", 1800); sound("good");
+    };
+    $("#clr", p).onclick = () => { S.sel = []; S.items = {}; save(); render(); };
+    $("#addq", p).onclick = () => {
+      const t = $("#cq", p).value.trim();
+      if (!t) return toast("Pehle sawaal likho 🙂");
+      if (S.sel.length >= MAXQ) return toast(`${MAXQ} sawaal ho gaye. Pehle koi ek hatao.`);
+      const id = "x" + Date.now();
+      S.items[id] = { q: t.slice(0, 150), ans: "", wrong: shuffle(FUN_WRONG).slice(0, 3), manual: false, custom: true };
+      S.sel.push(id); save(); render(); toast("Tumhara sawaal jud gaya ✅");
+    };
+    stick2();
+  }
+  function qc(id, q, ct) {
+    const on = S.sel.includes(id);
+    return `<button class="qc ${on ? "on" : ""}" data-id="${id}"><span class="bx">${on ? "✓" : ""}</span><span>${esc(q)}<span class="ct">${esc(ct)}</span></span></button>`;
+  }
+  function addQ(id) {
+    if (S.sel.includes(id)) return;
+    S.sel.push(id);
+    if (!S.items[id]) { const b = QB.find((x) => x.id === id); S.items[id] = { q: b.q, ans: "", wrong: [], manual: false }; }
+  }
+  function toggle(id, el) {
+    const i = S.sel.indexOf(id);
+    if (i >= 0) { S.sel.splice(i, 1); if (id[0] === "x") { delete S.items[id]; el.remove(); } }
+    else { if (S.sel.length >= MAXQ) { toast(`Bas ${MAXQ} sawaal chun sakte ho 🙂`); walker.set("wow", 1000); return; } addQ(id); sound("pop"); }
+    save();
+    const on = S.sel.includes(id);
+    if (el.isConnected) { el.classList.toggle("on", on); el.querySelector(".bx").textContent = on ? "✓" : ""; }
+    stick2();
+  }
+  function stick2() {
+    const n = S.sel.length;
+    bar(`<button class="btn white" id="b2">←</button><span class="cnt">${n}/${MAXQ}</span><span class="grow"></span><button class="btn" id="n2" ${n < MINQ ? "disabled" : ""}>${n < MINQ ? `${MINQ - n} aur chuno` : "Jawab likho →"}</button>`);
+    $("#b2").onclick = () => go(1);
+    $("#n2").onclick = () => { S.cur = 0; go(3); };
+  }
+  function spicyWarn(ok) {
+    const m = document.createElement("div"); m.className = "modal";
+    m.innerHTML = `<div class="card center"><div style="font-size:3.4rem">🌶️</div><h3 style="font-size:1.7rem;margin:6px 0">Spicy sawaal!</h3>
+      <p class="muted">Jaise "ex ka naam". Mazaak mein ladai bhi karwa sakte hain 😅 Sirf tab chuno jab rishta strong ho.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn white" id="no">Rehne do</button><button class="btn" id="yes">Dikhao 😈</button></div></div>`;
+    document.body.appendChild(m);
+    $("#no", m).onclick = () => m.remove();
+    $("#yes", m).onclick = () => { m.remove(); ok(); };
+  }
+
+  /* ================= STEP 3: answers (one by one) ================= */
+  function bankOpts(id) { const b = QB.find((x) => x.id === id); return b ? b.o : []; }
+  function autoWrong(id, it) {
+    const ans = (it.ans || "").trim().toLowerCase();
+    let pool = it.custom ? FUN_WRONG.slice() : bankOpts(id).slice();
+    pool = pool.filter((o) => o.trim().toLowerCase() !== ans);
+    if (pool.length < 3) pool = pool.concat(FUN_WRONG.filter((o) => !pool.includes(o)));
+    return shuffle(pool).slice(0, 3);
+  }
+  function step3(p) {
+    if (S.cur >= S.sel.length) S.cur = S.sel.length - 1;
+    const id = S.sel[S.cur], it = S.items[id];
+    if (!it.wrong || it.wrong.length !== 3) it.wrong = autoWrong(id, it);
+    const sug = it.custom ? [] : bankOpts(id);
+    p.innerHTML = `
+      <h1 class="t">Ab sahi jawab likho ✅</h1>
+      <p class="sub">Bas sahi jawab likho ya neeche se tap karo. Galat options hum khud bana denge 😉</p>
+      <div class="acard">
+        <div class="qn">Prashn ${S.cur + 1} / ${S.sel.length}</div>
+        <h2>${esc(it.q)}</h2>
+        <div class="field" style="margin:0"><label>💚 Sahi jawab kya hai?</label>
+          <input class="inp big-inp" id="ans" maxlength="60" placeholder="Yahan likho..." value="${esc(it.ans)}"></div>
+        ${sug.length ? `<div class="small muted" style="margin-top:12px">Ya tap karke chuno 👇</div><div class="sugg">${sug.map((o) => `<button class="chip ${o === it.ans ? "gr on" : ""}" data-s="${esc(o)}">${esc(o)}</button>`).join("")}</div>` : ``}
+        <div class="wrongs">
+          <div class="hd"><span>❌ Galat options ${it.manual ? "(tum likh rahe ho)" : "(apne aap bane)"}</span>
+            <span style="display:flex;gap:8px">${it.manual ? `<button class="btn white sm" id="auto">🎲 Apne aap banao</button>` : `<button class="btn white sm" id="roll" data-cursor="🎲">🎲 Badlo</button><button class="btn white sm" id="man">✏️ Khud likho</button>`}</span></div>
+          ${it.manual
+            ? `<div class="man">${[0, 1, 2].map((j) => `<input class="inp" data-w="${j}" maxlength="60" placeholder="Galat option ${j + 1}" value="${esc(it.wrong[j] || "")}">`).join("")}</div>`
+            : `<div class="ws" id="ws">${it.wrong.map((w, j) => `<span class="w" style="animation-delay:${j * 0.08}s">${esc(w)}</span>`).join("")}</div>`}
+        </div>
+        <div class="dots">${S.sel.map((sid, k) => `<button class="${k === S.cur ? "cur" : S.items[sid].ans ? "done" : ""}" data-d="${k}">${k + 1}</button>`).join("")}</div>
+      </div>`;
+    const ansEl = $("#ans", p);
+    ansEl.oninput = () => { it.ans = ansEl.value; if (!it.manual && it.wrong.some((w) => w.trim().toLowerCase() === it.ans.trim().toLowerCase())) { it.wrong = autoWrong(id, it); drawW(); } save(); };
+    function drawW() { const ws = $("#ws", p); if (ws) ws.innerHTML = it.wrong.map((w, j) => `<span class="w" style="animation-delay:${j * 0.08}s">${esc(w)}</span>`).join(""); }
+    $$("[data-s]", p).forEach((b) => b.onclick = () => { it.ans = b.dataset.s; if (!it.manual) it.wrong = autoWrong(id, it); save(); sound("pop"); render(); });
+    if ($("#roll", p)) $("#roll", p).onclick = () => { it.wrong = autoWrong(id, it); save(); drawW(); sound("pop"); };
+    if ($("#man", p)) $("#man", p).onclick = () => { it.manual = true; save(); render(); };
+    if ($("#auto", p)) $("#auto", p).onclick = () => { it.manual = false; it.wrong = autoWrong(id, it); save(); render(); };
+    $$("[data-w]", p).forEach((inp) => inp.oninput = () => { it.wrong[+inp.dataset.w] = inp.value; save(); });
+    $$("[data-d]", p).forEach((b) => b.onclick = () => { S.cur = +b.dataset.d; save(); render(); });
+    if (!it.ans) setTimeout(() => ansEl.focus({ preventScroll: true }), 300);
+    const last = S.cur === S.sel.length - 1;
+    bar(`<button class="btn white" id="b3">←</button><span class="grow"></span><button class="btn" id="n3">${last ? "Letter likho →" : "Agla sawaal →"}</button>`);
+    $("#b3").onclick = () => { if (S.cur > 0) { S.cur--; save(); render(); } else go(2); };
+    $("#n3").onclick = () => {
+      const e = checkOne(it); if (e) { toast(e); walker.set("sad", 1000); return; }
+      walker.set("happy", 900);
+      if (!last) { S.cur++; save(); render(); }
+      else { const bad = S.sel.findIndex((sid) => checkOne(S.items[sid])); if (bad >= 0) { S.cur = bad; save(); render(); toast(`Prashn ${bad + 1} adhoora hai`); } else go(4); }
+    };
+  }
+  function checkOne(it) {
+    const a = (it.ans || "").trim();
+    if (!a) return "Sahi jawab likho 🙂";
+    const w = it.wrong.map((x) => (x || "").trim());
+    if (w.some((x) => !x)) return "Teeno galat options likho";
+    const all = [a, ...w].map((x) => x.toLowerCase());
+    if (new Set(all).size < 4) return "Sahi jawab aur galat options alag-alag hone chahiye";
+    return "";
+  }
+
+  /* ================= STEP 4: letter + extras ================= */
+  function step4(p) {
+    p.innerHTML = `
+      <h1 class="t">Ek pyaara sa letter 💌</h1>
+      <p class="sub">Result ke baad ${esc(S.to)} ko ye letter milega. Template chuno ya apne dil se likho.</p>
+      <div class="tpls">${Object.keys(LETTERS).map((k) => `<button class="chip ${S.tpl === k ? "pk on" : ""}" data-t="${esc(k)}">${esc(k)}</button>`).join("")}</div>
+      <div class="letter"><textarea class="lined" id="letter" maxlength="1000">${esc(S.letter)}</textarea></div>
+      <div class="addon">
+        <span class="badge">⭐ Sabse popular</span>
+        <div class="top"><div><h3>👀 Live Dekho + 😈 Saza Mode</h3><div class="small muted">sirf +₹${ADDON} · optional</div></div><div class="switch ${S.premium ? "on" : ""}" id="sw" role="switch" aria-checked="${S.premium}" tabindex="0" data-hover></div></div>
+        <ul><li>Jab ${esc(S.to)} paper de rahe honge, tum <b>live</b> dekh paoge kaunse sawaal pe kya jawab diya</li><li>Kam marks aaye toh marksheet pe <b>tumhari saza</b> chhapegi 😈</li></ul>
+        <div id="sz" class="${S.premium ? "" : "hidden"}" style="margin-top:16px">
+          <div class="field"><label>Saza kya hogi?</label><input class="inp" id="saza" maxlength="120" value="${esc(S.saza)}"></div>
+          <div class="sugg">${SAZA.map((s) => `<button class="chip" data-z="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+          <label style="font-weight:700;display:block;margin-top:14px">Kitne se kam marks pe saza?</label>
+          <div class="sugg">${[40, 50, 60, 70, 80].map((v) => `<button class="chip ${S.sazaBelow === v ? "on" : ""}" data-b="${v}">${v}% se kam</button>`).join("")}</div>
+        </div>
+      </div>`;
+    const ta = $("#letter", p);
+    ta.oninput = () => { S.letter = ta.value; save(); };
+    $$("[data-t]", p).forEach((b) => b.onclick = () => { S.tpl = b.dataset.t; S.letter = LETTERS[S.tpl](S.to, S.from); save(); render(); });
+    const sw = $("#sw", p);
+    const flip = () => { S.premium = !S.premium; save(); sw.classList.toggle("on", S.premium); $("#sz", p).classList.toggle("hidden", !S.premium); if (S.premium) { walker.set("love", 1200); sound("good"); } };
+    sw.onclick = flip; sw.onkeydown = (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); } };
+    $("#saza", p).oninput = (e) => { S.saza = e.target.value; save(); };
+    $$("[data-z]", p).forEach((b) => b.onclick = () => { S.saza = b.dataset.z; $("#saza", p).value = S.saza; save(); });
+    $$("[data-b]", p).forEach((b) => b.onclick = () => { S.sazaBelow = +b.dataset.b; $$("[data-b]", p).forEach((x) => x.classList.toggle("on", x === b)); save(); });
+    bar(`<button class="btn white" id="b4">←</button><span class="grow"></span><button class="btn" id="n4">Aakhri step →</button>`);
+    $("#b4").onclick = () => { S.cur = S.sel.length - 1; go(3); };
+    $("#n4").onclick = () => { if (S.premium && !S.saza.trim()) return toast("Saza likho ya add-on band karo"); go(5); };
+  }
+
+  /* ================= STEP 5: review + pay ================= */
+  const price = () => (badla ? BADLA : BASE) + (S.premium ? ADDON : 0);
+  function payload() {
+    return {
+      from: S.from, to: S.to, letter: S.letter, premium: !!S.premium, saza: S.premium ? S.saza : "", sazaBelow: S.sazaBelow,
+      questions: S.sel.map((id) => { const it = S.items[id]; const opts = shuffle([it.ans.trim(), ...it.wrong.map((w) => w.trim())]); return { q: it.q, o: opts, c: opts.indexOf(it.ans.trim()) }; }),
+      badla: badla || undefined
+    };
+  }
+  function step5(p) {
+    p.innerHTML = `
+      <h1 class="t">Sab ready hai! 🎉</h1>
+      <p class="sub">Ek baar check kar lo, phir link tumhara.</p>
+      <div class="card">
+        <div class="sum">
+          <div class="row"><span>Paper kiske liye</span><b>${esc(S.to)}</b></div>
+          <div class="row"><span>Kisne banaya</span><b>${esc(S.from)}</b></div>
+          <div class="row"><span>Sawaal</span><b>${S.sel.length}</b></div>
+          <div class="row"><span>${badla ? "😤 Badla paper" : "📝 Pyaar Ki Pariksha"}</span><b>₹${badla ? BADLA : BASE}</b></div>
+          ${S.premium ? `<div class="row"><span>👀 Live Dekho + 😈 Saza</span><b>₹${ADDON}</b></div>` : ``}
+          <div class="row tot"><span>Total</span><span>₹${price()}</span></div>
+        </div>
+        <label class="check" style="margin:16px 0 20px"><input type="checkbox" id="adult" ${S.adult ? "checked" : ""}><span>Main 18 saal ya usse bada/badi hoon aur <a href="/terms" target="_blank">Terms</a> aur <a href="/privacy" target="_blank">Privacy Policy</a> se sehmat hoon.</span></label>
+        <button class="btn white block" id="prev" data-cursor="👀"><span class="em">👀</span> Pehle khud khel ke dekho (Preview)</button>
+      </div>`;
+    $("#adult", p).onchange = (e) => { S.adult = e.target.checked; save(); };
+    $("#prev", p).onclick = () => { store.set("pkp_preview", Object.assign(payload(), { badla: undefined })); window.open("/q?preview=1", "_blank"); };
+    stick5();
+  }
+  function stick5() {
+    bar(`<button class="btn white" id="b5">←</button><span class="grow"></span><button class="btn green big" id="pay" data-magnet=".2"><span class="shine"></span>₹${price()} pay karo →</button>`);
+    $("#b5").onclick = () => go(4);
+    $("#pay").onclick = pay;
+    PKP.bindFx($("#bar"));
+  }
+  async function pay() {
+    if (!S.adult) { toast("18+ wala box tick karo 🙂"); walker.set("wow", 1000); return; }
+    PKP.track("InitiateCheckout", { value: price(), currency: "INR", num_items: 1, content_name: badla ? "badla" : "pariksha" });
+    if (!PKP.user()) { const u = await PKP.authModal("Bas ek last step! 🔐"); if (!u) return; }
+    const btn = $("#pay"); btn.disabled = true; btn.textContent = "Ek second... ⏳";
+    try {
+      const o = await api("create-order", payload());
+      if (!window.Razorpay) throw new Error("Payment load nahi hua. Internet check karke dobara try karo.");
+      const u = PKP.user() || {};
+      const rz = new Razorpay({
+        key: o.keyId, amount: o.amount, currency: "INR", order_id: o.orderId,
+        name: "Pyaar Ki Pariksha", description: badla ? "Badla paper 😤" : "Pyaar Ki Pariksha 📝",
+        prefill: { contact: u.phone ? "+91" + u.phone : "", name: u.name || "" },
+        theme: { color: "#ff3c8e" },
+        handler: async (r) => {
+          try {
+            await api("verify", { quizId: o.quizId, razorpay_order_id: r.razorpay_order_id, razorpay_payment_id: r.razorpay_payment_id, razorpay_signature: r.razorpay_signature });
+            PKP.track("Purchase", { value: o.amount / 100, currency: "INR", content_name: badla ? "badla" : "pariksha", content_ids: [o.quizId], content_type: "product" }, "purchase_" + o.quizId);
+            success(o.quizId);
+          }
+          catch (e) { toast(e.message); stick5(); }
+        },
+        modal: { ondismiss: () => { toast("Payment cancel hua. Jab chaho dobara try karo 🙂"); stick5(); } }
+      });
+      PKP.track("AddPaymentInfo", { value: price(), currency: "INR" });
+      rz.on("payment.failed", () => toast("Payment fail hua. Paise kate ho toh 5-7 din mein wapas aa jayenge."));
+      rz.open();
+    } catch (e) {
+      if (e.status === 401) { PKP.store.del("pkp_user"); toast("Dobara login karo 🙂"); }
+      else toast(e.message);
+      stick5();
+    }
+  }
+
+  /* ================= SUCCESS ================= */
+  function success(id) {
+    const to = S.to, from = S.from, prem = S.premium;
+    store.del("pkp_draft2"); bar("");
+    $("#track").classList.add("hidden");
+    const link = location.origin + "/q/" + id;
+    const msg = `${to}, maine tumhare liye ek paper set kiya hai 📝\nDekhte hain tum mujhe kitna jaante ho... Pass hoge ya Fail? 😏\n👉 ${link}`;
+    view.innerHTML = `<div class="panel succ">
+      <div class="sm" id="sm"></div>
+      <h1 class="t">Paper taiyaar hai! 🎉</h1>
+      <p class="sub">Ab ye link ${esc(to)} ko bhejo aur maza lo 😈</p>
+      <div class="card" style="text-align:left;max-width:620px;margin:0 auto">
+        <b>📝 ${esc(to)} ke liye paper ka link</b>
+        <div class="linkbox"><code>${esc(link)}</code><button class="btn ink sm" id="cp">Copy</button></div>
+        <button class="btn green block big" id="wa"><span class="em">💬</span> WhatsApp pe bhejo</button>
+        <p class="small muted" style="margin:16px 0 0">${prem ? "👀 Jab woh paper dena shuru karenge, <b>Mera Account</b> mein live dikhega." : "Unke marks <b>Mera Account</b> mein dikh jayenge."} Link khud mat kholna, warna tumhara attempt bhi gin liya jayega 😅</p>
+      </div>
+      <a class="btn white" href="/account" style="margin-top:24px">📊 Mera Account kholo</a>
+    </div>`;
+    const m = PKP.mascot($("#sm"), { wave: true }); m.set("love", 2500);
+    $("#cp").onclick = () => copy(link);
+    $("#wa").onclick = () => whatsapp(msg);
+    confetti({ count: 180 }); setTimeout(() => confetti({ hearts: true, count: 60 }), 500); sound("win");
+  }
+
+  render();
+}
+</script>
+</body>
+</html>

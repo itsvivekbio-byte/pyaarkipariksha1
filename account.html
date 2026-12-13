@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mera Account · Pyaar Ki Pariksha</title>
+<meta name="description" content="Apne saare papers, unke results aur payments ek jagah dekho.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ff3c8e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/pkp.css">
+<style>
+.page{max-width:1140px;margin:0 auto;padding:34px 22px 40px}
+/* logged out */
+.gate{display:grid;grid-template-columns:1fr 440px;gap:50px;align-items:center;min-height:70vh}
+.gate h1{font-size:clamp(2.4rem,5.4vw,4rem)}
+.gate .gm{width:230px;margin-bottom:10px}
+@media(max-width:900px){.gate{grid-template-columns:1fr;text-align:center}.gate .gm{margin:0 auto 10px;width:160px}}
+/* dashboard */
+.dhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.dhead h1{font-size:clamp(2.2rem,5vw,3.4rem)}
+.dhead .act{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:40px}
+.stat{border:var(--b);border-radius:24px;box-shadow:var(--sh);padding:22px;background:#fff;transition:transform .3s var(--ease)}
+.stat:hover{transform:translate(-2px,-4px) rotate(-1deg)}
+.stat .n{font:800 3rem/1 var(--head)}
+.stat .l{font-weight:600;color:var(--ink-2);margin-top:6px}
+.stat:nth-child(1){background:var(--pink-soft)}.stat:nth-child(2){background:var(--green-soft)}
+@media(max-width:700px){.stats{grid-template-columns:1fr}}
+h2.sh{font-size:2rem;margin:0 0 18px}
+.papers{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+.paper{position:relative;border:var(--b);border-radius:24px;box-shadow:var(--sh);padding:22px;background:#fff;transition:transform .3s var(--ease),box-shadow .3s var(--ease);animation:popIn .5s var(--ease) both}
+.paper:hover{transform:translate(-3px,-4px);box-shadow:var(--sh-lg)}
+.paper .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.paper h3{font-size:1.7rem}
+.paper .meta{color:var(--ink-3);font-size:.88rem;font-weight:600}
+.st{display:inline-flex;align-items:center;gap:6px;border:0 solid transparent;border-radius:99px;padding:4px 12px;font-size:.8rem;font-weight:800;white-space:nowrap}
+.st.wait{background:#fff}.st.live{background:var(--g-pink);color:#fff}.st.done{background:var(--g-green)}.st.unpaid{background:#eee;color:#777;border-color:#bbb}
+.st.live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:heartbeat 1s infinite}
+.paper .score{font:800 2.6rem/1 var(--head);margin:14px 0 4px}
+.paper .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.badges{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.badges span{font-size:.72rem;font-weight:800;border:0 solid transparent;border-radius:99px;padding:1px 8px}
+.empty{text-align:center;border:3px dashed #ddd;border-radius:28px;padding:50px 20px}
+.empty .em2{width:150px;margin:0 auto}
+/* payments */
+.pays{border:var(--b);border-radius:22px;overflow:hidden;box-shadow:var(--sh);margin-top:12px}
+.pays .r{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;padding:14px 18px;border-bottom:2px solid #f0f0f0;align-items:center}
+.pays .r:last-child{border:0}
+.pays .r.h{background:var(--g-ink);color:#fff;font-weight:700}
+.pays code{font-size:.8rem;color:var(--ink-3)}
+@media(max-width:640px){.pays .r{grid-template-columns:1fr auto}.pays .r .hm{display:none}}
+/* detail drawer */
+.drawer{position:fixed;inset:0;z-index:150;background:rgba(17,17,17,.45);display:flex;justify-content:flex-end;animation:fadeIn .25s}
+.drawer .pane{width:min(620px,100%);height:100%;overflow:auto;background:#fff;border-left:var(--b);padding:28px;animation:slideIn .45s var(--ease)}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:none}}
+.drawer .x{float:right;width:44px;height:44px;border:var(--b);border-radius:12px;background:#fff;font-weight:800;cursor:pointer}
+.dq{border:0 solid transparent;border-radius:18px;padding:16px;margin:12px 0}
+.dq .q{font-weight:700;margin-bottom:10px}
+.dq .o{display:flex;flex-wrap:wrap;gap:8px}
+.dq .o span{border:2px solid #ddd;border-radius:99px;padding:4px 12px;font-size:.9rem}
+.dq .o span.c{border-color:var(--ink);background:var(--g-green);font-weight:700}
+.dq .o span.p{border-color:var(--ink);background:var(--g-pink);color:#fff;font-weight:700}
+.dq .o span.c.p{background:var(--g-green);color:var(--ink)}
+.dq .stt{float:right;font-weight:800}
+.lockbox{border:2px dashed rgba(17,17,17,.15);border-radius:18px;padding:16px;background:var(--green-soft);margin:14px 0;font-weight:600}
+.livebar{display:flex;align-items:center;gap:10px;border:var(--b);border-radius:16px;padding:12px 16px;background:var(--pink-soft);margin:14px 0;font-weight:700}
+.livebar i{width:12px;height:12px;border-radius:50%;background:var(--g-pink);animation:heartbeat 1s infinite}
+</style>
+</head>
+<body>
+<main class="page" id="app"><div class="center" style="padding:80px 0"><div class="beat" style="font-size:3rem">💗</div></div></main>
+<script src="/assets/pkp.js"></script>
+<script>
+{
+  const { $, $$, esc, api, toast, copy, whatsapp, money, date, wait } = PKP;
+  PKP.nav(); PKP.footer();
+  const app = $("#app");
+  let poll;
+
+  async function boot() {
+    try { const d = await api("me"); PKP.store.set("pkp_user", d.user); dash(d); }
+    catch (e) { if (e.status === 401) { PKP.store.del("pkp_user"); gate(); } else app.innerHTML = `<div class="empty"><h2>${esc(e.message)}</h2></div>`; }
+  }
+
+  /* ================= LOGGED OUT ================= */
+  function gate() {
+    app.innerHTML = `<div class="gate">
+      <div><div class="gm" id="gm"></div><span class="pill pk">🔐 Mera Account</span>
+        <h1 style="margin:14px 0">Tumhare saare papers, <span class="mark go">ek jagah</span> 📚</h1>
+        <p class="muted" style="font-size:1.15rem">Kisko paper bheja, kitne marks aaye, kya jawab diye aur kitni baar payment kiya. Sab yahan dikhega 👀</p></div>
+      <div class="card" id="af"></div></div>`;
+    const m = PKP.mascot($("#gm"), { wave: true }); m.say("Welcome back! 💗", "", 3000);
+    PKP.authForm($("#af"), { title: "Login karo 🔐", sub: "Mobile number aur password daalo", mode: "login", onDone: () => location.reload() });
+  }
+
+  /* ================= DASHBOARD ================= */
+  function status(q) {
+    if (!q.paid) return `<span class="st unpaid">Payment adhoora</span>`;
+    const a = q.attempt;
+    if (!a) return `<span class="st wait">⏳ Abhi nahi khola</span>`;
+    if (!a.done) return `<span class="st live"><i></i>Pariksha chal rahi hai</span>`;
+    return `<span class="st done">✅ Pariksha ho gayi</span>`;
+  }
+  function dash(d) {
+    const paid = d.quizzes.filter((q) => q.paid), done = paid.filter((q) => q.attempt && q.attempt.done);
+    const spent = paid.reduce((s, q) => s + q.amount, 0);
+    const first = (d.user.name || "").split(" ")[0];
+    app.innerHTML = `
+      <div class="dhead"><div><span class="kick hand" style="font-size:1.6rem;color:var(--pink)">Namaste ${esc(first)} 👋</span><h1>Mera Account</h1></div>
+        <div class="act"><a class="btn" href="/create" data-magnet=".25"><span class="em">📝</span> Naya paper banao</a><button class="btn white" id="lo">Logout</button></div></div>
+      <div class="stats">
+        <div class="stat" data-reveal><div class="n">${paid.length}</div><div class="l">📝 Papers banaye</div></div>
+        <div class="stat" data-reveal data-delay="100"><div class="n">${done.length}</div><div class="l">✅ Pariksha di gayi</div></div>
+        <div class="stat" data-reveal data-delay="200"><div class="n">${money(spent)}</div><div class="l">💸 Total payment (${paid.length} baar)</div></div>
+      </div>
+      <h2 class="sh">Mere papers 📚</h2>
+      ${d.quizzes.length ? `<div class="papers">${d.quizzes.map((q, i) => card(q, i)).join("")}</div>`
+        : `<div class="empty"><div class="em2" id="em"></div><h3 style="font-size:1.8rem">Abhi tak koi paper nahi banaya 🥺</h3><p class="muted">Chalo pehla paper banate hain!</p><a class="btn" href="/create">📝 Paper banao</a></div>`}
+      ${paid.length ? `<h2 class="sh" style="margin-top:50px">Payments 💸</h2>
+      <div class="pays"><div class="r h"><span>Kiske liye</span><span class="hm">Date</span><span class="hm">Payment ID</span><span>Amount</span></div>
+        ${paid.map((q) => `<div class="r"><span><b>${esc(q.to)}</b>${q.is_badla ? " 😤" : ""}${q.premium ? " ⭐" : ""}</span><span class="hm">${date(q.created_at)}</span><span class="hm"><code>${esc(q.payment_id || "-")}</code></span><b>${money(q.amount)}</b></div>`).join("")}</div>` : ``}`;
+    if ($("#em")) PKP.mascot($("#em")).set("sad");
+    $("#lo").onclick = PKP.logout;
+    $$("[data-copy]").forEach((b) => b.onclick = () => copy(location.origin + "/q/" + b.dataset.copy));
+    $$("[data-wa]").forEach((b) => b.onclick = () => { const q = d.quizzes.find((x) => x.id === b.dataset.wa); whatsapp(`${q.to}, maine tumhare liye ek paper set kiya hai 📝\nDekhte hain tum mujhe kitna jaante ho... 😏\n👉 ${location.origin}/q/${q.id}`); });
+    $$("[data-open]").forEach((b) => b.onclick = () => detail(b.dataset.open));
+    PKP.bindFx(app);
+    const h = location.hash.replace("#", ""); if (h && d.quizzes.some((q) => q.id === h)) detail(h);
+    if (d.quizzes.some((q) => q.paid && q.attempt && !q.attempt.done)) { clearTimeout(poll); poll = setTimeout(boot, 8000); }
+  }
+  function card(q, i) {
+    const a = q.attempt, total = q.nq * 10;
+    return `<div class="paper" style="animation-delay:${i * 0.06}s">
+      <div class="top"><div><div class="meta">${date(q.created_at)} · ${q.nq} sawaal</div><h3>${esc(q.to)}</h3></div>${status(q)}</div>
+      <div class="badges">${q.premium ? `<span style="background:var(--green-soft)">👀 Live + 😈 Saza</span>` : ``}${q.is_badla ? `<span style="background:var(--pink-soft)">😤 Badla</span>` : ``}</div>
+      ${a && a.done ? `<div class="score" style="color:${a.score * 10 >= total * 0.6 ? "var(--green-ink)" : "var(--pink)"}">${a.score * 10}<span style="font-size:1.2rem">/${total}</span></div><div class="muted small">${esc(PKP.grade(Math.round(a.score * 100 / q.nq)).title)}</div>` : ``}
+      ${q.paid ? `<div class="btns"><button class="btn sm" data-open="${q.id}">Details →</button><button class="btn white sm" data-copy="${q.id}">🔗 Copy</button><button class="btn green sm" data-wa="${q.id}">💬</button></div>`
+        : `<p class="small muted" style="margin:12px 0 0">Payment poora nahi hua. Paise kate hain toh <a href="/contact">humse contact karo</a>.</p>`}
+    </div>`;
+  }
+
+  /* ================= DETAIL DRAWER ================= */
+  let dpoll;
+  async function detail(id) {
+    history.replaceState(null, "", "#" + id);
+    let dr = $(".drawer");
+    if (!dr) { dr = document.createElement("div"); dr.className = "drawer"; dr.innerHTML = `<div class="pane"><button class="x" aria-label="Band karo">✕</button><div id="dc"><div class="center" style="padding:60px 0"><div class="beat" style="font-size:2.4rem">💗</div></div></div></div>`; document.body.appendChild(dr);
+      const close = () => { clearTimeout(dpoll); dr.remove(); history.replaceState(null, "", location.pathname); };
+      $(".x", dr).onclick = close; dr.addEventListener("click", (e) => { if (e.target === dr) close(); }); }
+    try {
+      const d = await api("me?quiz=" + encodeURIComponent(id));
+      drawDetail(d);
+      clearTimeout(dpoll);
+      if (d.quiz.premium && d.attempt && !d.attempt.done || d.quiz.premium && !d.attempt) dpoll = setTimeout(() => { if ($(".drawer")) detail(id); }, 3000);
+    } catch (e) { $("#dc").innerHTML = `<p>${esc(e.message)}</p>`; }
+  }
+  let lastCount = -1;
+  function drawDetail(d) {
+    const q = d.quiz, a = d.attempt, prem = q.premium, n = q.questions.length;
+    const cnt = a ? a.answers.length : 0;
+    if (lastCount >= 0 && cnt > lastCount) { PKP.sound(a.answers[cnt - 1] ? "good" : "bad"); }
+    lastCount = cnt;
+    let head;
+    if (!a) head = `<div class="livebar" style="background:#fff">⏳ ${esc(q.to)} ne abhi paper nahi khola ${prem ? "(khulte hi yahan live dikhega)" : ""}</div>`;
+    else if (!a.done) head = prem ? `<div class="livebar"><i></i>LIVE: ${esc(q.to)} abhi Prashn ${cnt + 1} pe hai... ✍️</div>` : `<div class="livebar">✍️ ${esc(q.to)} pariksha de rahe hain. Result aate hi yahan dikhega.</div>`;
+    else head = `<div class="livebar" style="background:var(--green-soft)">✅ Pariksha khatam! <b>${a.score * 10}/${n * 10}</b> · ${esc(PKP.grade(Math.round(a.score * 100 / n)).title)}</div>`;
+    const showPicks = prem && a && a.picks;
+    $("#dc").innerHTML = `
+      <span class="pill pk small">${date(q.created_at)}</span>
+      <h2 style="font-size:2.2rem;margin:10px 0 4px">${esc(q.to)} ka paper</h2>
+      <div class="muted">${n} sawaal · ${money(q.amount)}${prem ? " · 👀 Live + 😈 Saza" : ""}</div>
+      ${head}
+      ${!prem && a && !a.done ? `<div class="lockbox">🔒 Har jawab live dekhna "Live Dekho" add-on ke saath milta hai.</div>` : ``}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"><button class="btn sm" id="dcp">🔗 Link copy</button><button class="btn green sm" id="dwa">💬 WhatsApp</button></div>
+      ${q.questions.map((x, k) => {
+        const ans = a ? a.answers[k] : undefined, pick = showPicks ? a.picks[k] : -1;
+        const showRes = a && (a.done || prem) && ans !== undefined;
+        return `<div class="dq"><span class="stt">${showRes ? (ans ? "✅" : "❌") : ""}</span><div class="q">${k + 1}. ${esc(x.q)}</div>
+          <div class="o">${x.o.map((o, j) => `<span class="${j === x.c ? "c" : ""} ${j === pick ? "p" : ""}">${esc(o)}${j === pick ? " 👈" : ""}</span>`).join("")}</div></div>`;
+      }).join("")}
+      <p class="small muted">💚 Hara = sahi jawab${showPicks ? " · 👈 = unhone kya chuna" : ""}</p>
+      ${q.letter ? `<h3 style="margin:24px 0 10px">💌 Tumhara letter</h3><div style="border:var(--b);border-radius:20px;overflow:hidden"><div class="lined" style="font-size:1.4rem">${esc(q.letter)}</div></div>` : ``}
+      ${q.saza ? `<div class="lockbox" style="background:#fff7d6">😈 Saza: <b>${esc(q.saza)}</b> (${q.sazaBelow}% se kam marks pe)</div>` : ``}`;
+    $("#dcp").onclick = () => copy(location.origin + "/q/" + q.id);
+    $("#dwa").onclick = () => whatsapp(`${q.to}, maine tumhare liye ek paper set kiya hai 📝\n👉 ${location.origin}/q/${q.id}`);
+  }
+
+  boot();
+}
+</script>
+</body>
+</html>
