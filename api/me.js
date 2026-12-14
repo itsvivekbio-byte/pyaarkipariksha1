@@ -16,7 +16,7 @@ module.exports = async (req, res) => {
     if (qid) {
       const q = await U.getQuiz(qid);
       if (!q || q.user_id !== uid) return U.fail(res, 404, "Paper nahi mila");
-      const at = await U.db("attempts?quiz_id=eq." + qid + "&select=answers,picks,score,done,created_at,updated_at&order=created_at.desc&limit=1");
+      const at = await U.db("attempts?quiz_id=eq." + qid + "&select=answers,picks,score,done,created_at,updated_at&order=created_at.asc&limit=1");
       let attempt = at && at[0] ? at[0] : null;
       if (attempt && !q.premium) {
         // Bina add-on: live progress aur unke chune hue jawab nahi, sirf final result
@@ -34,7 +34,7 @@ module.exports = async (req, res) => {
     const paidIds = qs.filter((q) => q.paid).map((q) => q.id);
     const latest = {};
     if (paidIds.length) {
-      const ats = await U.db("attempts?quiz_id=in.(" + paidIds.join(",") + ")&select=quiz_id,score,done,created_at&order=created_at.desc");
+      const ats = await U.db("attempts?quiz_id=in.(" + paidIds.join(",") + ")&select=quiz_id,score,done,created_at&order=created_at.asc");
       for (const a of ats || []) if (!latest[a.quiz_id]) latest[a.quiz_id] = a;
     }
     // Unpaid (adhoore) papers sirf 2 din tak dikhao

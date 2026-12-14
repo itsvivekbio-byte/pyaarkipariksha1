@@ -145,7 +145,18 @@
   }
   function RemoteEngine(id, info) {
     let aid = null;
-    return { info, async start() { aid = (await api("start", { id })).attemptId; }, async answer(i, k) { return api("answer", { id, attemptId: aid, index: i, choice: k }); } };
+    let practice = null;
+    return {
+      info,
+      async start() {
+        const r = await api("start", { id });
+        if (r.practice) { practice = LocalEngine(r.quiz); toast("Ye tumhara apna paper hai: practice mode, kuch save nahi hoga 🙂"); return { resume: 0 }; }
+        if (r.done) return { done: true, result: r.result };
+        aid = r.attemptId;
+        return { resume: (r.answers || []).length, answers: r.answers || [] };
+      },
+      async answer(i, k) { return practice ? practice.answer(i, k) : api("answer", { id, attemptId: aid, index: i, choice: k }); }
+    };
   }
 
   let E, local = false, qid = "";
@@ -202,8 +213,12 @@
     PKP.bindFx(app);
     $("#go").onclick = async (ev) => {
       const b = ev.currentTarget; b.disabled = true; sound("pop");
-      try { await E.start(); } catch (e) { toast(e.message); b.disabled = false; return; }
-      ask(0);
+      let st;
+      try { st = await E.start(); } catch (e) { toast(e.message); b.disabled = false; return; }
+      if (st && st.done) { toast("Ye pariksha pehle hi de chuke ho 🔒 Ye raha tumhara result"); result(st.result); return; }
+      const from = (st && st.resume) || 0;
+      if (from) { res = st.answers.slice(); marks = res.filter(Boolean).length * 10; toast("Jahan chhoda tha wahin se 🔒 Pichhle jawab lock hain"); }
+      ask(from);
     };
   }
   function type(el, t) { const c = Array.from(t); let i = 0; (function s() { el.textContent = c.slice(0, i).join(""); if (i++ < c.length) setTimeout(s, 34); })(); }

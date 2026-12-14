@@ -14,6 +14,9 @@ module.exports = async (req, res) => {
     const rows = await U.db("attempts?id=eq." + attemptId + "&quiz_id=eq." + id + "&select=*&limit=1");
     const a = rows && rows[0];
     if (!a) return U.fail(res, 404, "Attempt nahi mila, page refresh karo");
+    // Sirf pehli pariksha hi maani jaayegi
+    const first = await U.db("attempts?quiz_id=eq." + id + "&select=id&order=created_at.asc&limit=1");
+    if (first && first[0] && first[0].id !== a.id) return U.fail(res, 400, "Ye pariksha pehle hi di ja chuki hai 🔒 Page refresh karo");
     if (a.done) return U.fail(res, 400, "Ye pariksha pehle hi khatam ho chuki hai");
 
     const qs = q.data.questions;
