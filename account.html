@@ -154,30 +154,30 @@ h2.sh{font-size:2rem;margin:0 0 18px}
       const d = await api("me?quiz=" + encodeURIComponent(id));
       drawDetail(d);
       clearTimeout(dpoll);
-      if (d.quiz.premium && d.attempt && !d.attempt.done || d.quiz.premium && !d.attempt) dpoll = setTimeout(() => { if ($(".drawer")) detail(id); }, 3000);
+      if (d.quiz.live && d.attempt && !d.attempt.done || d.quiz.live && !d.attempt) dpoll = setTimeout(() => { if ($(".drawer")) detail(id); }, 3000);
     } catch (e) { $("#dc").innerHTML = `<p>${esc(e.message)}</p>`; }
   }
   let lastCount = -1;
   function drawDetail(d) {
-    const q = d.quiz, a = d.attempt, prem = q.premium, n = q.questions.length;
+    const q = d.quiz, a = d.attempt, prem = q.premium, live = !!q.live, n = q.questions.length;
     const cnt = a ? a.answers.length : 0;
     if (lastCount >= 0 && cnt > lastCount) { PKP.sound(a.answers[cnt - 1] ? "good" : "bad"); }
     lastCount = cnt;
     let head;
-    if (!a) head = `<div class="livebar" style="background:#fff">⏳ ${esc(q.to)} ne abhi paper nahi khola ${prem ? "(khulte hi yahan live dikhega)" : ""}</div>`;
-    else if (!a.done) head = prem ? `<div class="livebar"><i></i>LIVE: ${esc(q.to)} abhi Prashn ${cnt + 1} pe hai... ✍️</div>` : `<div class="livebar">✍️ ${esc(q.to)} pariksha de rahe hain. Result aate hi yahan dikhega.</div>`;
+    if (!a) head = `<div class="livebar" style="background:#fff">⏳ ${esc(q.to)} ne abhi paper nahi khola ${live ? "(khulte hi yahan live dikhega)" : ""}</div>`;
+    else if (!a.done) head = live ? `<div class="livebar"><i></i>LIVE: ${esc(q.to)} abhi Prashn ${cnt + 1} pe hai... ✍️</div>` : `<div class="livebar">✍️ ${esc(q.to)} pariksha de rahe hain. Result aate hi yahan dikhega.</div>`;
     else head = `<div class="livebar" style="background:var(--green-soft)">✅ Pariksha khatam! <b>${a.score * 10}/${n * 10}</b> · ${esc(PKP.grade(Math.round(a.score * 100 / n)).title)}</div>`;
-    const showPicks = prem && a && a.picks;
+    const showPicks = live && a && a.picks;
     $("#dc").innerHTML = `
       <span class="pill pk small">${date(q.created_at)}</span>
       <h2 style="font-size:2.2rem;margin:10px 0 4px">${esc(q.to)} ka paper</h2>
-      <div class="muted">${n} sawaal · ${money(q.amount)}${prem ? " · 👀 Live + 😈 Saza" : ""}</div>
+      <div class="muted">${n} sawaal · ${money(q.amount)}${prem ? " · 👀 Live + 😈 Saza" : q.is_badla ? " · 😤 Badla · 👀 Live" : ""}</div>
       ${head}
-      ${!prem && a && !a.done ? `<div class="lockbox">🔒 Har jawab live dekhna "Live Dekho" add-on ke saath milta hai.</div>` : ``}
+      ${!live && a && !a.done ? `<div class="lockbox">🔒 Har jawab live dekhna "Live Dekho" add-on ke saath milta hai.</div>` : ``}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"><button class="btn sm" id="dcp">🔗 Link copy</button><button class="btn green sm" id="dwa">💬 WhatsApp</button></div>
       ${q.questions.map((x, k) => {
         const ans = a ? a.answers[k] : undefined, pick = showPicks ? a.picks[k] : -1;
-        const showRes = a && (a.done || prem) && ans !== undefined;
+        const showRes = a && (a.done || live) && ans !== undefined;
         return `<div class="dq"><span class="stt">${showRes ? (ans ? "✅" : "❌") : ""}</span><div class="q">${k + 1}. ${esc(x.q)}</div>
           <div class="o">${x.o.map((o, j) => `<span class="${j === x.c ? "c" : ""} ${j === pick ? "p" : ""}">${esc(o)}${j === pick ? " 👈" : ""}</span>`).join("")}</div></div>`;
       }).join("")}

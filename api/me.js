@@ -18,13 +18,13 @@ module.exports = async (req, res) => {
       if (!q || q.user_id !== uid) return U.fail(res, 404, "Paper nahi mila");
       const at = await U.db("attempts?quiz_id=eq." + qid + "&select=answers,picks,score,done,created_at,updated_at&order=created_at.asc&limit=1");
       let attempt = at && at[0] ? at[0] : null;
-      if (attempt && !q.premium) {
-        // Bina add-on: live progress aur unke chune hue jawab nahi, sirf final result
+      if (attempt && !q.premium && !q.is_badla) {
+        // Bina add-on (aur badla paper nahi): live progress aur unke chune hue jawab nahi, sirf final result
         attempt = attempt.done ? { done: true, score: attempt.score, answers: attempt.answers } : { done: false, answers: [] };
       }
       const d = q.data;
       return U.send(res, 200, {
-        quiz: { id: q.id, to: d.to, from: d.from, letter: d.letter, saza: d.saza, sazaBelow: d.sazaBelow, questions: d.questions, premium: q.premium, amount: q.amount, created_at: q.created_at, paid: q.paid },
+        quiz: { id: q.id, to: d.to, from: d.from, letter: d.letter, saza: d.saza, sazaBelow: d.sazaBelow, questions: d.questions, premium: q.premium, live: !!(q.premium || q.is_badla), is_badla: q.is_badla, amount: q.amount, created_at: q.created_at, paid: q.paid },
         attempt
       });
     }
