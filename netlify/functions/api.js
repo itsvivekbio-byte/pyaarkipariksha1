@@ -10,7 +10,8 @@ const routes = {
   webhook: require("../../api/webhook.js"),
   quiz: require("../../api/quiz.js"),
   start: require("../../api/start.js"),
-  answer: require("../../api/answer.js")
+  answer: require("../../api/answer.js"),
+  admin: require("../../api/admin.js")
 };
 
 exports.handler = async (event) => {
