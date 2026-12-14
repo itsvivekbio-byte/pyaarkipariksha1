@@ -111,7 +111,7 @@ h1.t{font-size:clamp(2rem,5vw,3rem);margin-bottom:6px}
   const badla = (params.get("badla") || "").replace(/[^a-zA-Z0-9]/g, "");
   const view = $("#view"), barIn = $("#barIn");
   const FUN_WRONG = ["Pata nahi 🤷", "Sab sahi hain 😂", "Inmein se koi nahi 🙃", "Ye sawaal hi galat hai 😤", "Kal bataunga/bataungi 😅", "Pehle khaana khilao 🍕"];
-  const RELS = [["babu", "💘 Babu / Jaan"], ["crush", "🙈 Crush"], ["dost", "🤝 Best friend"], ["family", "🥹 Family"]];
+  const RELS = [["babu", "💘 Girlfriend / Boyfriend"], ["crush", "🙈 Crush"], ["dost", "🤝 Best friend"], ["family", "🥹 Family"]];
   const SAZA = ["Mujhe momos khilane padenge 🥟", "Ek movie dikhani padegi 🎬", "10 cute selfies bhejni padengi 🤳", "Pura din meri baat maanni padegi 😌", "Ice cream treat dena padega 🍦"];
   const LETTERS = {
     "💗 Romantic": (t, f) => `${t},\n\nPaper kaisa laga? 😏\nMarks jo bhi aaye, mere dil mein tum hamesha topper rahoge.\nThank you meri life mein aane ke liye 💗\n\n- ${f}`,
@@ -154,7 +154,7 @@ h1.t{font-size:clamp(2rem,5vw,3rem);margin-bottom:6px}
       <div class="card">
         <div class="grid2">
           <div class="field"><label>Tumhara naam</label><input class="inp big-inp" id="from" maxlength="24" placeholder="Jaise: Rahul" value="${esc(S.from)}"></div>
-          <div class="field"><label>Unka naam (jisko bhejoge)</label><input class="inp big-inp" id="to" maxlength="24" placeholder="Jaise: Priya / Babu" value="${esc(S.to)}"></div>
+          <div class="field"><label>Unka naam (jisko bhejoge)</label><input class="inp big-inp" id="to" maxlength="24" placeholder="Jaise: Priya / Rahul" value="${esc(S.to)}"></div>
         </div>
         <label style="font-weight:700">Woh tumhare kya lagte hain?</label>
         <div class="rel">${RELS.map(([k, l]) => `<button class="chip ${S.rel === k ? "on" : ""}" data-r="${k}">${l}</button>`).join("")}</div>

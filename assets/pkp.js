@@ -309,7 +309,7 @@
     f.className = "foot";
     f.innerHTML = `<div class="container"><div class="grid">
       <div><a class="logo" href="/" style="color:#fff;opacity:1"><span class="lm">${P.mascotSVG()}</span><span>Pyaar Ki Pariksha<small>BOARD OF PYAAR</small></span></a>
-      <p style="opacity:.75;margin-top:14px;max-width:360px">Apne Babu, crush ya best friend ka mazedaar paper set karo. Dekho woh tumhe kitna jaante hain 👀</p></div>
+      <p style="opacity:.75;margin-top:14px;max-width:360px">Apne Girlfriend / Boyfriend, crush ya best friend ka mazedaar paper set karo. Dekho woh tumhe kitna jaante hain 👀</p></div>
       <div><h4>Website</h4><a href="/create">Paper banao</a><a href="/#demo">Demo khelo</a><a href="/account">Mera Account</a><a href="/#faq">Sawaal-Jawab</a></div>
       <div><h4>Zaroori</h4><a href="/privacy">Privacy Policy</a><a href="/terms">Terms</a><a href="/refund">Refund Policy</a><a href="/contact">Contact</a></div>
     </div><div class="copy"><span>© ${new Date().getFullYear()} Pyaar Ki Pariksha · Sirf 18+ ke liye</span><span>Made with 💗 in India</span></div></div>`;
