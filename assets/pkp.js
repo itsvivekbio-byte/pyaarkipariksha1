@@ -297,7 +297,7 @@
       </ul>
       <div class="act">
         <a class="btn white sm hide-m" href="/account">${u ? "👋 " + P.esc(u.name.split(" ")[0]) : "Login"}</a>
-        ${opts.noCta ? "" : `<a class="btn sm" href="/create" data-magnet=".25"><span class="em">📝</span> Paper banao</a>`}
+        ${opts.noCta ? "" : `<a class="btn sm green" href="/create" data-magnet=".25"><span class="em">📝</span> Paper banao</a>`}
         <button class="burger" aria-label="Menu" id="burger">☰</button>
       </div></div>`;
     document.body.prepend(h);
