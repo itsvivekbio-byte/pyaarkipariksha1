@@ -74,6 +74,12 @@ h1.t{font-size:clamp(2rem,5vw,3rem);margin-bottom:6px}
 .sum{display:grid;gap:10px}
 .sum .row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:2px dashed #e5e5e5;font-size:1.05rem}
 .sum .row.tot{border:0;font:800 1.5rem var(--head)}
+.cpn{margin-top:16px;display:grid;gap:10px}
+.cpn-tk{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:18px;border:2px dashed var(--pink);background:var(--pink-soft,#ffe6f1);cursor:pointer;font-weight:700}
+.cpn.on .cpn-tk{border-color:var(--green-ink,#2c7a07);background:var(--green-soft,#e9fbe0);cursor:default}
+.cpn-c{font:800 1.25rem var(--head);letter-spacing:.08em;color:var(--pink)}
+.cpn.on .cpn-c{color:var(--green-ink,#2c7a07)}
+.cpn-row{display:flex;gap:8px}.cpn-row .inp{flex:1;text-transform:uppercase}
 /* sticky nav */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:var(--b);padding:14px 20px calc(14px + env(safe-area-inset-bottom))}
 .bar .in{max-width:900px;margin:0 auto;display:flex;gap:12px;align-items:center}
@@ -106,7 +112,7 @@ h1.t{font-size:clamp(2rem,5vw,3rem);margin-bottom:6px}
   const { $, $$, esc, api, toast, store, pick, shuffle, sound, confetti, copy, whatsapp } = PKP;
   PKP.nav({ noCta: true });
   const QB = window.PKP_QUESTIONS, CATS = window.PKP_CATS;
-  const MAXQ = 10, MINQ = 5, BASE = 99, BADLA = 49, ADDON = 49;
+  const MAXQ = 10, MINQ = 5, BASE = 99, BADLA = 49, ADDON = 49, COUPON = "PYAAR59", COUPON_OFF = 59;
   const params = new URLSearchParams(location.search);
   const badla = (params.get("badla") || "").replace(/[^a-zA-Z0-9]/g, "");
   const view = $("#view"), barIn = $("#barIn");
@@ -342,12 +348,14 @@ h1.t{font-size:clamp(2rem,5vw,3rem);margin-bottom:6px}
   }
 
   /* ================= STEP 5: review + pay ================= */
-  const price = () => (badla ? BADLA : BASE) + (S.premium ? ADDON : 0);
+  const couponOn = () => !badla && S.coupon === COUPON;
+  const price = () => (badla ? BADLA : BASE) + (S.premium ? ADDON : 0) - (couponOn() ? COUPON_OFF : 0);
   function payload() {
     return {
       from: S.from, to: S.to, letter: S.letter, premium: !!S.premium, saza: S.premium ? S.saza : "", sazaBelow: S.sazaBelow,
       questions: S.sel.map((id) => { const it = S.items[id]; const opts = shuffle([it.ans.trim(), ...it.wrong.map((w) => w.trim())]); return { q: it.q, o: opts, c: opts.indexOf(it.ans.trim()) }; }),
-      badla: badla || undefined
+      badla: badla || undefined,
+      coupon: couponOn() ? COUPON : undefined
     };
   }
   function step5(p) {
@@ -361,12 +369,29 @@ h1.t{font-size:clamp(2rem,5vw,3rem);margin-bottom:6px}
           <div class="row"><span>Sawaal</span><b>${S.sel.length}</b></div>
           <div class="row"><span>${badla ? "😤 Badla paper" : "📝 Pyaar Ki Pariksha"}</span><b>₹${badla ? BADLA : BASE}</b></div>
           ${S.premium ? `<div class="row"><span>👀 Live Dekho + 😈 Saza</span><b>₹${ADDON}</b></div>` : ``}
-          <div class="row tot"><span>Total</span><span>₹${price()}</span></div>
+          ${couponOn() ? `<div class="row" style="color:var(--green-ink)"><span>🎟️ Coupon ${COUPON}</span><b>−₹${COUPON_OFF}</b></div>` : ``}
+          <div class="row tot"><span>Total</span><span>${couponOn() ? `<s class="muted" style="font-size:1.1rem;margin-right:8px">₹${price() + COUPON_OFF}</s>` : ``}₹${price()}</span></div>
         </div>
+        ${badla ? `` : `<div class="cpn ${couponOn() ? "on" : ""}">
+          <div class="cpn-tk" id="cpt" data-hover><span class="cpn-c">${COUPON}</span><span class="small">${couponOn() ? "✅ Lag gaya! ₹" + COUPON_OFF + " OFF" : "👈 Tap karo: ₹" + COUPON_OFF + " OFF"}</span></div>
+          <div class="cpn-row"><input class="inp" id="cpi" maxlength="20" placeholder="Coupon code" value="${esc(S.coupon || "")}" autocapitalize="characters"><button class="btn sm ${couponOn() ? "white" : "ink"}" id="cpb">${couponOn() ? "Hatao" : "Apply"}</button></div>
+        </div>`}
         <label class="check" style="margin:16px 0 20px"><input type="checkbox" id="adult" ${S.adult ? "checked" : ""}><span>Main 18 saal ya usse bada/badi hoon aur <a href="/terms" target="_blank">Terms</a> aur <a href="/privacy" target="_blank">Privacy Policy</a> se sehmat hoon.</span></label>
         <button class="btn white block" id="prev" data-cursor="👀"><span class="em">👀</span> Pehle khud khel ke dekho (Preview)</button>
       </div>`;
     $("#adult", p).onchange = (e) => { S.adult = e.target.checked; save(); };
+    const applyC = (code) => {
+      code = String(code || "").trim().toUpperCase();
+      if (!code) return;
+      if (code !== COUPON) { toast("Ye coupon valid nahi hai 🤔"); return; }
+      S.coupon = COUPON; save(); sound("good"); confetti({ count: 70 }); toast("🎉 ₹" + COUPON_OFF + " OFF lag gaya!"); step5(p);
+    };
+    const cpb = $("#cpb", p);
+    if (cpb) {
+      cpb.onclick = () => { if (couponOn()) { S.coupon = ""; save(); step5(p); } else applyC($("#cpi", p).value); };
+      $("#cpi", p).onkeydown = (e) => { if (e.key === "Enter") applyC(e.target.value); };
+      $("#cpt", p).onclick = () => { if (!couponOn()) applyC(COUPON); };
+    }
     $("#prev", p).onclick = () => { store.set("pkp_preview", Object.assign(payload(), { badla: undefined })); window.open("/q?preview=1", "_blank"); };
     stick5();
   }

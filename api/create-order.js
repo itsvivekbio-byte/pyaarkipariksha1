@@ -35,10 +35,12 @@ module.exports = async (req, res) => {
       if (used && used.length) return U.fail(res, 400, "Is paper ka badla pehle hi liya ja chuka hai 😄 Normal paper bana lo.");
     }
 
-    const rupees = (parentId ? U.PRICE.badla : U.PRICE.base) + (premium ? U.PRICE.addon : 0);
+    let rupees = (parentId ? U.PRICE.badla : U.PRICE.base) + (premium ? U.PRICE.addon : 0);
+    const coupon = String(b.coupon || "").trim().toUpperCase();
+    if (coupon && !parentId && U.COUPONS[coupon]) rupees = Math.max(1, rupees - U.COUPONS[coupon]);
     const id = U.shortId(8);
 
-    const order = await U.rzpCreateOrder(rupees * 100, id, { quizId: id, product: parentId ? "badla" : "pariksha", premium: String(premium) });
+    const order = await U.rzpCreateOrder(rupees * 100, id, { quizId: id, product: parentId ? "badla" : "pariksha", premium: String(premium), coupon: coupon || "-" });
 
     await U.db("quizzes", {
       method: "POST", prefer: "return=minimal",
