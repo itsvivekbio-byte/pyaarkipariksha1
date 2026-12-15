@@ -10,7 +10,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/pkp.css?v=20261215a">
+<link rel="stylesheet" href="/assets/pkp.css?v=20261215b">
 <style>
 .page{max-width:1140px;margin:0 auto;padding:34px 22px 40px}
 /* logged out */
@@ -72,7 +72,7 @@ h2.sh{font-size:2rem;margin:0 0 18px}
 </head>
 <body>
 <main class="page" id="app"><div class="center" style="padding:80px 0"><div class="beat" style="font-size:3rem">💗</div></div></main>
-<script src="/assets/pkp.js?v=20261215a"></script>
+<script src="/assets/pkp.js?v=20261215b"></script>
 <script>
 {
   const { $, $$, esc, api, toast, copy, whatsapp, money, date, wait } = PKP;
@@ -111,6 +111,9 @@ h2.sh{font-size:2rem;margin:0 0 18px}
     app.innerHTML = `
       <div class="dhead"><div><span class="kick hand" style="font-size:1.6rem;color:var(--pink)">Namaste ${esc(first)} 👋</span><h1>Mera Account</h1></div>
         <div class="act"><a class="btn" href="/create" data-magnet=".25"><span class="em">📝</span> Naya paper banao</a><button class="btn white" id="lo">Logout</button></div></div>
+      ${d.user.guest ? `<div class="card" style="margin-bottom:26px;background:var(--pink-soft)"><b style="font-size:1.15rem">🔐 Password bana lo (sirf 10 second)</b>
+        <p class="muted small" style="margin:4px 0 12px">Abhi tumhara account sirf isi phone pe khulta hai. Password banaoge toh kisi bhi phone se <b>${esc(d.user.phone)}</b> + password se login karke results dekh sakoge.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><input class="inp" id="npw" type="password" minlength="6" placeholder="Naya password (6+ akshar)" style="flex:1;min-width:200px"><button class="btn" id="spw">Save karo</button></div></div>` : ``}
       <div class="stats">
         <div class="stat" data-reveal><div class="n">${paid.length}</div><div class="l">📝 Papers banaye</div></div>
         <div class="stat" data-reveal data-delay="100"><div class="n">${done.length}</div><div class="l">✅ Pariksha di gayi</div></div>
@@ -123,6 +126,10 @@ h2.sh{font-size:2rem;margin:0 0 18px}
       <div class="pays"><div class="r h"><span>Kiske liye</span><span class="hm">Date</span><span class="hm">Payment ID</span><span>Amount</span></div>
         ${paid.map((q) => `<div class="r"><span><b>${esc(q.to)}</b>${q.is_badla ? " 😤" : ""}${q.premium ? " ⭐" : ""}</span><span class="hm">${date(q.created_at)}</span><span class="hm"><code>${esc(q.payment_id || "-")}</code></span><b>${money(q.amount)}</b></div>`).join("")}</div>` : ``}`;
     if ($("#em")) PKP.mascot($("#em")).set("sad");
+    if ($("#spw")) $("#spw").onclick = async () => {
+      try { await api("auth", { action: "setpass", password: $("#npw").value }); toast("✅ Password ban gaya! Ab kisi bhi phone se login kar sakte ho"); boot(); }
+      catch (e) { toast(e.message); }
+    };
     $("#lo").onclick = PKP.logout;
     $$("[data-copy]").forEach((b) => b.onclick = () => copy(location.origin + "/q/" + b.dataset.copy));
     $$("[data-wa]").forEach((b) => b.onclick = () => { const q = d.quizzes.find((x) => x.id === b.dataset.wa); whatsapp(`${q.to}, maine tumhare liye ek paper set kiya hai 📝\nDekhte hain tum mujhe kitna jaante ho... 😏\n👉 ${location.origin}/q/${q.id}`); });

@@ -10,7 +10,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/pkp.css?v=20261215a">
+<link rel="stylesheet" href="/assets/pkp.css?v=20261215b">
 <style>
 body{background:var(--bg);padding-bottom:120px}
 .wrap{max-width:900px;margin:0 auto;padding:26px 20px}
@@ -74,6 +74,15 @@ h1.t{font-size:clamp(2rem,5vw,3rem);margin-bottom:6px}
 .sum{display:grid;gap:10px}
 .sum .row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:2px dashed #e5e5e5;font-size:1.05rem}
 .sum .row.tot{border:0;font:800 1.5rem var(--head)}
+.packbox{margin-top:18px;background:linear-gradient(135deg,#fff,#fff4f9)}
+.pk-h{font-weight:600;margin-bottom:12px}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.packs{grid-template-columns:1fr}}
+.pack{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"e t c" "e s c";align-items:center;gap:2px 12px;text-align:left;border:0;border-radius:20px;padding:14px 16px;background:#fff;box-shadow:var(--sh-sm);cursor:pointer;font:inherit;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.pack:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.pack.on{background:var(--green-soft,#ecfbe2);box-shadow:var(--sh-green)}
+.pack .pe{grid-area:e;font-size:2rem}.pack .pt{grid-area:t;font:800 1.15rem var(--head)}.pack .ps{grid-area:s;font-size:.82rem;color:var(--ink-2)}
+.pack .pc{grid-area:c;font-weight:800;font-size:.82rem;color:var(--pink);white-space:nowrap}.pack.on .pc{color:var(--green-ink,#2c7a07)}
 .cpn{margin-top:16px;display:grid;gap:10px}
 .cpn-tk{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:18px;border:2px dashed var(--pink);background:var(--pink-soft,#ffe6f1);cursor:pointer;font-weight:700}
 .cpn.on .cpn-tk{border-color:var(--green-ink,#2c7a07);background:var(--green-soft,#e9fbe0);cursor:default}
@@ -105,14 +114,14 @@ h1.t{font-size:clamp(2rem,5vw,3rem);margin-bottom:6px}
 <div class="bar" id="bar"><div class="in" id="barIn"></div></div>
 
 <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
-<script src="/assets/pkp.js?v=20261215a"></script>
-<script src="/assets/questions.js?v=20261215a"></script>
+<script src="/assets/pkp.js?v=20261215b"></script>
+<script src="/assets/questions.js?v=20261215b"></script>
 <script>
 {
   const { $, $$, esc, api, toast, store, pick, shuffle, sound, confetti, copy, whatsapp } = PKP;
   PKP.nav({ noCta: true });
-  const QB = window.PKP_QUESTIONS, CATS = window.PKP_CATS;
-  const MAXQ = 10, MINQ = 5, BASE = 99, BADLA = 49, ADDON = 49, COUPON = "PYAAR59", COUPON_OFF = 59;
+  const QB = window.PKP_QUESTIONS, CATS = window.PKP_CATS, HOT = window.PKP_HOT || [], PACKS = window.PKP_PACKS || {};
+  const MAXQ = 12, MINQ = 5, BASE = 99, BADLA = 49, ADDON = 49, COUPON = "PYAAR59", COUPON_OFF = 59;
   const params = new URLSearchParams(location.search);
   const badla = (params.get("badla") || "").replace(/[^a-zA-Z0-9]/g, "");
   const view = $("#view"), barIn = $("#barIn");
@@ -127,7 +136,8 @@ h1.t{font-size:clamp(2rem,5vw,3rem);margin-bottom:6px}
   };
 
   let S = badla ? null : store.get("pkp_draft2", null);
-  if (!S) S = { step: 1, from: params.get("from") || (PKP.user() ? PKP.user().name.split(" ")[0] : ""), to: params.get("to") || "", rel: "babu", cat: "all", sel: [], items: {}, cur: 0, letter: "", tpl: "💗 Romantic", premium: false, saza: SAZA[0], sazaBelow: 60, adult: false, spicyOk: false };
+  if (!S) S = { step: 1, from: params.get("from") || (PKP.user() ? PKP.user().name.split(" ")[0] : ""), to: params.get("to") || "", rel: "babu", cat: "hot", sel: [], items: {}, cur: 0, letter: "", tpl: "💗 Romantic", premium: false, saza: SAZA[0], sazaBelow: 60, adult: false, spicyOk: false };
+  if (!badla && S.coupon === undefined) S.coupon = COUPON; // ad wala offer: coupon pehle se laga hua
   const save = () => { if (!badla) store.set("pkp_draft2", S); };
 
   /* ---------- progress + walking mascot ---------- */
@@ -164,8 +174,12 @@ h1.t{font-size:clamp(2rem,5vw,3rem);margin-bottom:6px}
         </div>
         <label style="font-weight:700">Woh tumhare kya lagte hain?</label>
         <div class="rel">${RELS.map(([k, l]) => `<button class="chip ${S.rel === k ? "on" : ""}" data-r="${k}">${l}</button>`).join("")}</div>
-      </div>`;
-    $$("[data-r]", p).forEach((b) => b.onclick = () => { S.rel = b.dataset.r; $$("[data-r]", p).forEach((x) => x.classList.toggle("on", x === b)); save(); });
+      </div>
+      <div class="card packbox"><div class="pk-h">⚡ Jaldi hai? <b>Ready-made paper</b> chuno: 1 click, 10 sawaal</div><div class="packs" id="packs1"></div>
+        <p class="small muted" style="margin:10px 0 0">Ya neeche "Aage chalo" dabake khud sawaal chuno ✍️</p></div>`;
+    const drawPacks1 = () => { $("#packs1", p).innerHTML = packsHTML(); bindPacks($("#packs1", p), true); };
+    drawPacks1();
+    $$("[data-r]", p).forEach((b) => b.onclick = () => { S.rel = b.dataset.r; $$("[data-r]", p).forEach((x) => x.classList.toggle("on", x === b)); save(); drawPacks1(); });
     walker.say("Hi! Main Professor Dil 🎓", "", 2500);
     bar(`<span class="grow"></span><button class="btn" id="n1">Aage chalo <span class="em">→</span></button>`);
     $("#n1").onclick = () => {
@@ -176,25 +190,60 @@ h1.t{font-size:clamp(2rem,5vw,3rem);margin-bottom:6px}
     };
   }
 
+  /* ---------- ready-made packs ---------- */
+  function packsHTML() {
+    return (PACKS[S.rel] || PACKS.babu).map((k) => `<button class="pack ${S.pack === k.id ? "on" : ""}" data-pack="${k.id}" data-hover>
+      <span class="pe">${k.emoji}</span><span class="pt">${esc(k.title)}</span><span class="ps">${esc(k.sub)}</span><span class="pc">${S.pack === k.id ? "✅ Chuna gaya" : "10 sawaal →"}</span></button>`).join("");
+  }
+  function applyPack(id) {
+    const all = Object.values(PACKS).flat(); const k = all.find((x) => x.id === id); if (!k) return false;
+    const customs = S.sel.filter((x) => x[0] === "x");
+    for (const q of S.sel) if (q[0] !== "x" && !k.q.includes(q)) delete S.items[q];
+    S.sel = [];
+    k.q.forEach(addQ);
+    customs.forEach((x) => { if (S.sel.length < MAXQ) S.sel.push(x); else delete S.items[x]; });
+    if (k.spicy) S.spicyOk = true;
+    S.pack = id; save(); sound("good"); confetti({ count: 60 });
+    PKP.track("CustomizeProduct", { content_name: id });
+    return true;
+  }
+  function bindPacks(host, fromStep1) {
+    $$("[data-pack]", host).forEach((b) => b.onclick = () => {
+      if (fromStep1) {
+        S.from = $("#from").value.trim(); S.to = $("#to").value.trim();
+        if (!S.from || !S.to) { toast("Pehle dono naam likho 🙂"); walker.set("sad", 1200); $(!S.from ? "#from" : "#to").focus(); return; }
+        if (!S.letter) S.letter = LETTERS[S.tpl](S.to, S.from);
+      }
+      applyPack(b.dataset.pack);
+      toast("🎉 10 sawaal ready! Ab bas jawab likho");
+      if (fromStep1) { PKP.trackOnce("builder_start", "ViewContent", { content_name: "builder", value: 99, currency: "INR" }); S.cur = 0; go(3); }
+      else render();
+    });
+  }
+
   /* ================= STEP 2: pick questions ================= */
   function step2(p) {
-    const list = S.cat === "all" ? QB : QB.filter((x) => x.cat === S.cat);
+    const hotList = HOT.map((id) => QB.find((x) => x.id === id)).filter(Boolean);
+    const list = S.cat === "hot" ? hotList : S.cat === "all" ? hotList.concat(QB.filter((x) => !HOT.includes(x.id))) : QB.filter((x) => x.cat === S.cat);
     const customs = S.sel.filter((id) => id[0] === "x");
     p.innerHTML = `
       <h1 class="t">Sawaal chuno 📋</h1>
       <p class="sub">${MINQ} se ${MAXQ} sawaal chuno. Jo ${esc(S.to)} ke liye thode mushkil ho, wahi maza denge 😏</p>
+      <div class="card packbox"><div class="pk-h">⚡ <b>1 click mein 10 sawaal</b>: ready-made paper</div><div class="packs" id="packs2">${packsHTML()}</div>
+        <p class="small muted" style="margin:10px 0 0">➕ Paper chunne ke baad bhi neeche se aur sawaal jod sakte ho (max ${MAXQ}) ya apna khud ka likh sakte ho</p></div>
       <div class="tools">
-        <button class="btn green sm" id="rand" data-cursor="🎲"><span class="em">🎲</span> Mere liye 10 chun do</button>
+        <button class="btn green sm" id="rand" data-cursor="🎲"><span class="em">🎲</span> Random 10 chun do</button>
         <button class="btn white sm" id="clr">Sab hatao</button>
       </div>
       <div class="custom"><input class="inp" id="cq" maxlength="150" placeholder="✏️ Apna khud ka sawaal likho (jaise: Mera lucky number kya hai?)"><button class="btn ink sm" id="addq">Jodo</button></div>
       <div class="cats">
+        <button class="chip ${S.cat === "hot" ? "on" : ""}" data-c="hot">🔥 Hot</button>
         <button class="chip ${S.cat === "all" ? "on" : ""}" data-c="all">✨ Sab</button>
         ${CATS.map((c) => `<button class="chip ${S.cat === c.id ? "on" : ""}" data-c="${c.id}">${c.emoji} ${c.label}</button>`).join("")}
       </div>
       <div class="qgrid">
         ${customs.map((id) => qc(id, S.items[id].q, "✏️ Tumhara sawaal")).join("")}
-        ${list.map((x) => qc(x.id, x.q, (CATS.find((c) => c.id === x.cat) || {}).emoji + " " + (CATS.find((c) => c.id === x.cat) || {}).label)).join("")}
+        ${list.map((x) => qc(x.id, x.q, (HOT.includes(x.id) ? "🔥 Hot · " : "") + (CATS.find((c) => c.id === x.cat) || {}).emoji + " " + (CATS.find((c) => c.id === x.cat) || {}).label)).join("")}
       </div>`;
     $$("[data-c]", p).forEach((b) => b.onclick = () => {
       if (b.dataset.c === "spicy" && !S.spicyOk) {
@@ -202,7 +251,8 @@ h1.t{font-size:clamp(2rem,5vw,3rem);margin-bottom:6px}
       }
       S.cat = b.dataset.c; save(); render();
     });
-    $$(".qc", p).forEach((b) => b.onclick = () => toggle(b.dataset.id, b));
+    $$(".qc", p).forEach((b) => b.onclick = () => { S.pack = ""; toggle(b.dataset.id, b); });
+    bindPacks($("#packs2", p), false);
     $("#rand", p).onclick = () => {
       const pool = shuffle(QB.filter((x) => x.cat !== "spicy" && !S.sel.includes(x.id)));
       while (S.sel.length < MAXQ && pool.length) addQ(pool.shift().id);
@@ -404,7 +454,7 @@ h1.t{font-size:clamp(2rem,5vw,3rem);margin-bottom:6px}
   async function pay() {
     if (!S.adult) { toast("18+ wala box tick karo 🙂"); walker.set("wow", 1000); return; }
     PKP.track("InitiateCheckout", { value: price(), currency: "INR", num_items: 1, content_name: badla ? "badla" : "pariksha" });
-    if (!PKP.user()) { const u = await PKP.authModal("Bas ek last step! 🔐"); if (!u) return; }
+    if (!PKP.user()) { const u = await PKP.quickModal(S.from); if (!u) return; }
     const btn = $("#pay"); btn.disabled = true; btn.textContent = "Ek second... ⏳";
     try {
       const o = await api("create-order", payload());

@@ -8,13 +8,13 @@
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="📝 Tumhare liye ek Pyaar Ki Pariksha set hui hai!">
 <meta property="og:description" content="Dekhte hain tum kitna jaante ho... Pass hoge ya Fail? 👀">
-<meta property="og:image" content="https://pyaarkipariksha.in/og-quiz.png">
+<meta property="og:image" content="https://pyaarkipariksha.netlify.app/og-quiz.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ff3c8e">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/pkp.css?v=20261215a">
+<link rel="stylesheet" href="/assets/pkp.css?v=20261215b">
 <style>
 .qtop{display:flex;justify-content:space-between;align-items:center;height:70px}
 .qtop .logo{font-size:1.15rem}.qtop .logo .lm{width:38px;height:38px}
@@ -111,7 +111,7 @@
 <header class="container qtop"><a class="logo" href="/"><span class="lm" id="lm"></span><span>Pyaar Ki Pariksha<small>BOARD OF PYAAR</small></span></a><span class="pill gr small" id="who"></span></header>
 <main class="qwrap" id="app"><div class="chk"><div style="font-size:3rem" class="beat">📝</div><h2>Paper khul raha hai...</h2></div></main>
 
-<script src="/assets/pkp.js?v=20261215a"></script>
+<script src="/assets/pkp.js?v=20261215b"></script>
 <script>
 {
   const { $, $$, esc, api, sound, confetti, vibrate, toast, pick, wait, store } = PKP;
@@ -336,7 +336,7 @@
     const sw = x.measureText(G.stamp).width + 70; rr(-sw / 2, -62, sw, 112, 18); x.stroke(); x.fillText(G.stamp, 0, 20); x.restore();
     x.textAlign = "left"; x.font = "700 56px Caveat, cursive"; x.fillStyle = "#111"; x.fillText("Professor Dil", 180, 1470);
     x.textAlign = "center"; x.font = "800 46px 'Baloo 2', sans-serif"; x.fillStyle = "#111"; x.fillText("Tumhe kitna jaante hain? Pata karo 👀", 540, 1700);
-    x.font = "800 60px Outfit, sans-serif"; x.fillStyle = "#ff3c8e"; x.fillText("pyaarkipariksha.in", 540, 1790);
+    x.font = "800 60px Outfit, sans-serif"; x.fillStyle = "#ff3c8e"; x.fillText("pyaarkipariksha.netlify.app", 540, 1790);
     c.toBlob(async (blob) => {
       const f = new File([blob], "dil-ki-marksheet.png", { type: "image/png" });
       try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: "Dil Ki Marksheet" }); return; } } catch (e) { if (e && e.name === "AbortError") return; }

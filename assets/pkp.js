@@ -44,7 +44,7 @@
     const res = await fetch("/api/" + path, opt);
     let data = {};
     try { data = await res.json(); } catch (e) {}
-    if (!res.ok) { const err = new Error(data.error || "Kuch gadbad ho gayi, dobara try karo"); err.status = res.status; throw err; }
+    if (!res.ok) { const err = new Error(data.error || "Kuch gadbad ho gayi, dobara try karo"); err.status = res.status; err.data = data; throw err; }
     return data;
   };
   let tT;
@@ -368,6 +368,44 @@
     P.authForm(P.$(".af", m), { title: title || "Apna account banao", onDone: close });
     P.$(".x", m).onclick = () => close(null);
     m.addEventListener("click", (e) => { if (e.target === m) close(null); });
+  });
+  /* Quick checkout: sirf naam + mobile, koi password nahi */
+  P.quickModal = (defName) => new Promise((resolve) => {
+    const m = document.createElement("div"); m.className = "modal";
+    m.innerHTML = `<div class="card"><button class="x" aria-label="Band karo">✕</button>
+      <div style="width:100px;margin:-6px auto 4px" class="qm-masc"></div>
+      <h3 class="center" style="font-size:1.6rem">Bas ek last step! 💳</h3>
+      <p class="center muted small" style="margin:6px 0 16px">Naam aur mobile number daalo. Isi number pe tumhara paper aur result save rahega. <b>Koi password nahi.</b></p>
+      <form class="qm-form" autocomplete="on">
+        <div class="field"><label>Tumhara naam</label><input class="inp" name="name" maxlength="30" placeholder="Jaise: Rahul" autocomplete="name"></div>
+        <div class="field"><label>Mobile number</label><input class="inp" name="phone" inputmode="numeric" maxlength="10" placeholder="10 digit mobile number" autocomplete="tel"></div>
+        <div class="field qm-pw hidden"><label>Password (is number ka account pehle se hai)</label><input class="inp" name="password" type="password" placeholder="Apna password" autocomplete="current-password"></div>
+        <button class="btn block qm-go" type="submit">Payment pe chalo →</button>
+        <p class="center small muted" style="margin:12px 0 0">🔒 Number kisi ko nahi dikhega · Payment Razorpay se secure</p>
+      </form></div>`;
+    document.body.appendChild(m);
+    const f = P.$(".qm-form", m), go = P.$(".qm-go", m), pwBox = P.$(".qm-pw", m);
+    const masc = P.mascot(P.$(".qm-masc", m), { bubble: { left: "70%", bottom: "70%" } });
+    f.name.value = defName || ""; setTimeout(() => (defName ? f.phone : f.name).focus(), 200);
+    f.phone.addEventListener("input", () => (f.phone.value = f.phone.value.replace(/\D/g, "").slice(0, 10)));
+    const close = (u) => { m.remove(); resolve(u || null); };
+    P.$(".x", m).onclick = () => close(null);
+    m.addEventListener("click", (e) => { if (e.target === m) close(null); });
+    f.onsubmit = async (e) => {
+      e.preventDefault(); go.disabled = true;
+      try {
+        const needPw = !pwBox.classList.contains("hidden");
+        const r = await P.api("auth", needPw ? { action: "login", phone: f.phone.value.trim(), password: f.password.value }
+                                            : { action: "quick", name: f.name.value.trim(), phone: f.phone.value.trim() });
+        P.store.set("pkp_user", r.user); masc.set("love"); P.sound("good");
+        if (r.created) P.track("CompleteRegistration", { content_name: "quick" });
+        await P.wait(300); close(r.user);
+      } catch (err) {
+        if (err.data && err.data.needPassword) { pwBox.classList.remove("hidden"); f.password.focus(); go.textContent = "Login karke payment →"; }
+        masc.set("sad", 1500); masc.say(err.message, "pk", 3500);
+      }
+      go.disabled = false;
+    };
   });
   P.logout = async () => { try { await P.api("auth", { action: "logout" }); } catch (e) {} P.store.del("pkp_user"); location.href = "/"; };
 

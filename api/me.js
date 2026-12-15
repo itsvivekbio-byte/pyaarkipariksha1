@@ -5,7 +5,7 @@ module.exports = async (req, res) => {
   try {
     const uid = U.sessionUser(req);
     if (!uid) return U.fail(res, 401, "Pehle login karo 🔐");
-    const users = await U.db("users?id=eq." + uid + "&select=id,name,phone&limit=1");
+    const users = await U.db("users?id=eq." + uid + "&select=id,name,phone,pass_hash&limit=1");
     const user = users && users[0];
     if (!user) return U.fail(res, 401, "Pehle login karo 🔐");
 
@@ -46,7 +46,7 @@ module.exports = async (req, res) => {
         paid: q.paid, payment_id: q.payment_id, nq: q.data.questions.length,
         attempt: latest[q.id] ? { done: latest[q.id].done, score: latest[q.id].score } : null
       }));
-    return U.send(res, 200, { user: { name: user.name, phone: user.phone }, quizzes });
+    return U.send(res, 200, { user: { name: user.name, phone: user.phone, guest: String(user.pass_hash || "").startsWith("guest:") }, quizzes });
   } catch (e) {
     console.error(e);
     return U.fail(res, 500, "Server error");

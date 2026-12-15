@@ -231,7 +231,7 @@ body.cur-on #cur-dot,body.cur-on #cur-ring{opacity:1}
 .stamp.go{animation:stampIn .6s var(--ease) both}
 
 /* ---------- TOAST / MODAL ---------- */
-#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,180%);background:var(--g-ink);color:#fff;padding:14px 22px;border-radius:16px;font-weight:600;z-index:10001;transition:transform .45s var(--ease);max-width:92vw;text-align:center;box-shadow:var(--sh-ink)}
+#toast{position:fixed;left:50%;bottom:118px;pointer-events:none;transform:translate(-50%,180%);background:var(--g-ink);color:#fff;padding:14px 22px;border-radius:16px;font-weight:600;z-index:10001;transition:transform .45s var(--ease);max-width:92vw;text-align:center;box-shadow:var(--sh-ink)}
 #toast.show{transform:translate(-50%,0)}
 .modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(17,17,17,.45);backdrop-filter:blur(4px);animation:fadeIn .25s}
 .modal .card{background:var(--g-white);border:0;border-radius:var(--r-lg);box-shadow:var(--sh-lg);padding:28px}

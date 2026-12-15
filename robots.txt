@@ -5,4 +5,4 @@ Disallow: /account
 Disallow: /api/
 Disallow: /create
 
-Sitemap: https://pyaarkipariksha.in/sitemap.xml
+Sitemap: https://pyaarkipariksha.netlify.app/sitemap.xml

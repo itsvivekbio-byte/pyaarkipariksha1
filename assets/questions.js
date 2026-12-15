@@ -121,3 +121,30 @@ window.PKP_QUESTIONS = [
   { id: "s11", cat: "spicy", q: "Mere phone mein tumhara naam kya save hai?", o: ["Asli naam", "Babu / Jaan", "Koi code name 🤫", "Emoji ❤️"] },
   { id: "s12", cat: "spicy", q: "Pehla kiss kahan hua tha?", o: ["Gaadi mein", "Kisi cafe / park mein", "Ghar pe", "Abhi tak nahi hua 🙈"] }
 ];
+
+/* 🔥 Sabse zyada pasand kiye jaane wale sawaal: "Hot" tab mein sabse upar */
+window.PKP_HOT = ["s11", "s05", "f17", "c10", "s02", "s10", "f20", "h01", "d14", "c05", "s01", "f06", "s08", "c14", "f13", "d04", "c03", "s12"];
+
+/* ⚡ 1-click ready-made papers (har rishte ke liye 3) */
+window.PKP_PACKS = {
+  babu: [
+    { id: "bb_hot",   emoji: "🔥", title: "Hot & Spicy",      sub: "Jealousy, kiss, phone check 😈", spicy: true, q: ["s11", "s05", "s02", "s10", "s01", "s08", "s06", "s12", "c10", "s03"] },
+    { id: "bb_love",  emoji: "💘", title: "Pyaar Test",        sub: "Sabse popular paper ⭐",         q: ["c01", "c03", "c05", "c10", "h01", "c14", "d04", "f20", "d14", "c06"] },
+    { id: "bb_roast", emoji: "😂", title: "Roast Paper",       sub: "Red flags aur bahaane 🚩",       q: ["f17", "f06", "f13", "f20", "f16", "f19", "f21", "h01", "f04", "f12"] }
+  ],
+  crush: [
+    { id: "cr_det",   emoji: "🙈", title: "Crush Detector",    sub: "Kitna notice karta/karti hai?",  q: ["h01", "h04", "f04", "h14", "s03", "h05", "f02", "d01", "h13", "h22"] },
+    { id: "cr_vibe",  emoji: "😂", title: "Vibe Check",        sub: "Funny aur light 😄",              q: ["f02", "f07", "f11", "f13", "f17", "f22", "h10", "h13", "f06", "h01"] },
+    { id: "cr_deep",  emoji: "🌙", title: "Deep Talk",         sub: "Dil ki baatein",                  q: ["d01", "d03", "d05", "d12", "d15", "d13", "h15", "d09", "h22", "d18"] }
+  ],
+  dost: [
+    { id: "ds_test",  emoji: "🤝", title: "Dosti Test",        sub: "Sabse popular ⭐",                q: ["h01", "f13", "f17", "f03", "f16", "h21", "f12", "d01", "h23", "f08"] },
+    { id: "ds_pakka", emoji: "😂", title: "Pakka Dost?",       sub: "Pagalpan wale sawaal",            q: ["f02", "f06", "f07", "f10", "f14", "f18", "f19", "f21", "h11", "f15"] },
+    { id: "ds_aadat", emoji: "🍕", title: "Aadatein Pata Hai?", sub: "Khaana, gaane, aadatein",        q: ["h01", "h02", "h03", "h04", "h09", "h12", "h13", "h14", "h18", "h24"] }
+  ],
+  family: [
+    { id: "fm_test",  emoji: "🥹", title: "Family Pariksha",   sub: "Kitna jaante ho ghar walon ko?",  q: ["h01", "h02", "h04", "h23", "h09", "h17", "d01", "d13", "d03", "f03"] },
+    { id: "fm_masti", emoji: "😂", title: "Masti Edition",     sub: "Hasi-mazaak wala",                q: ["f06", "f05", "f13", "f16", "f19", "f21", "f12", "h16", "h10", "f15"] },
+    { id: "fm_aadat", emoji: "🍕", title: "Aadatein",          sub: "Pasand-napasand",                 q: ["h01", "h02", "h03", "h04", "h09", "h12", "h13", "h14", "h18", "h24"] }
+  ]
+};

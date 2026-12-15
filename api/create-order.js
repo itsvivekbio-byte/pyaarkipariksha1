@@ -10,7 +10,7 @@ module.exports = async (req, res) => {
     // ---------- validate ----------
     const from = U.str(b.from, 24), to = U.str(b.to, 24);
     if (!from || !to) return U.fail(res, 400, "Dono naam zaroori hain");
-    if (!Array.isArray(b.questions) || b.questions.length < 5 || b.questions.length > 10)
+    if (!Array.isArray(b.questions) || b.questions.length < 5 || b.questions.length > 12)
       return U.fail(res, 400, "5 se 10 sawaal chuno");
     const questions = [];
     for (const x of b.questions) {
